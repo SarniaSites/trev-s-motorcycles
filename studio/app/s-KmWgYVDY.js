@@ -1,1 +1,0 @@
-import{RS as e,_m as t,oC as n,rC as r}from"./s-C5D4oHDb.js";function i(e){return!!(e?.[`sanity.project`])?.some(e=>e.grants.some(e=>e.name===`deployStudio`))}function a(a){return a.config().projectId?r(t(a).pipe(e(()=>n({})))).then(i):Promise.resolve(!1)}export{i as n,a as t};

@@ -4,8 +4,9 @@ import { presentationTool } from 'sanity/presentation';
 import { schemaTypes } from './schema.js';
 
 export const projectId = '1rp1zhdp', dataset = 'production';
-// the website sits one folder above the Studio, wherever both are hosted
-const site = location.pathname.replace(/\/studio(\/.*)?$/, '/');
+// The website the editor shows. Change this when the site moves to trevs.co.uk, then publish the editor again.
+const SITE = 'https://sarniasites.github.io/trev-s-motorcycles/';
+const site = new URL(SITE).pathname;
 const PAGES = [['homePage', 'Home page', ''], ['gearPage', 'Bike gear page', 'gear/'], ['fuelPage', 'Fuel page', 'fuel/'], ['shopPage', 'Coal and groceries page', 'coal-and-groceries/'], ['ordersPage', 'Special orders page', 'special-orders/'], ['aboutPage', 'About page', 'about/']];
 const ONE_OFF = new Set(['siteSettings', ...PAGES.map((p) => p[0])]);
 const at = (...l) => ({ locations: l.map(([title, path]) => ({ title, href: `${site}${path}` })) });
@@ -25,7 +26,7 @@ export default defineConfig({
       S.documentTypeListItem('review').title('Reviews'), S.documentTypeListItem('faq').title('Common questions'),
       S.listItem().id('pages').title('Words on each page').child(S.list().id('pages').title('Words on each page').items(PAGES.map(([id, title]) => single(S, id, title)))),
     ]) }),
-    presentationTool({ name: 'edit', title: 'Edit on the page', previewUrl: { initial: `${location.origin}${site}?editor=1` }, resolve: {
+    presentationTool({ name: 'edit', title: 'Edit on the page', previewUrl: { initial: `${SITE}?editor=1` }, allowOrigins: [new URL(SITE).origin], resolve: {
       mainDocuments: PAGES.map(([type, , path]) => ({ route: `${site}${path}`, filter: `_id == "${type}"` })),
       locations: {
         product: { select: { title: 'title', slug: 'slug.current', featured: 'featured' }, resolve: (d) => at([d?.title || 'Item', `gear/?item=${d?.slug || ''}`], ['Bike gear page', 'gear/'], ...(d?.featured ? [['Home page', '']] : [])) },

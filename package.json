@@ -9,7 +9,8 @@
     "pages": "node src/site.mjs",
     "build": "npm run css && npm run js && npm run pages",
     "build:live": "npm run css && npm run js && node src/site.mjs --fetch",
-    "studio": "cd _studio && npm install && npx vite build"
+    "studio": "cd _studio && npm install && npx vite build",
+    "studio:deploy": "cd _studio && npm install && npx sanity login && npx sanity deploy"
   },
   "devDependencies": {
     "@sanity/client": "^8.18.0",

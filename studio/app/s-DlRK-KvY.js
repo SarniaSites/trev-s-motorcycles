@@ -1,0 +1,1 @@
+import{hh as e}from"./s-Q9idR8WS.js";var t=0;function n(n){var r=++t;return e(n)+r}export{n as t};

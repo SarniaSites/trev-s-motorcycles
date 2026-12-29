@@ -1,0 +1,1 @@
+import{r}from"./s-BLXQ4ufn.js";import{CC as t,tb as n}from"./s-Q9idR8WS.js";var e=r(t(),1);function i(){return e.use(n)||a}var a={state:{activeTabId:`assigned`,viewMode:`list`,selectedTask:null,isOpen:!1,duplicateTaskValues:null},setActiveTab:()=>null,setViewMode:()=>null,handleCloseTasks:()=>null,handleCopyLinkToTask:()=>null,handleOpenTasks:()=>null};export{i as t};

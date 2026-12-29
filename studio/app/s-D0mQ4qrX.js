@@ -1,0 +1,1 @@
+import{eC as e,gS as t,oS as n,tp as r,xC as i}from"./s-Q9idR8WS.js";var a=i(),o={value:null,loading:!0};function s(){let i=a.c(2),s=r(),l;return i[0]===s?l=i[1]:(l=s.getOrganizationId().pipe(e(c),t({value:null,loading:!0})),i[0]=s,i[1]=l),n(l,o)}function c(e){return{value:e,loading:!1}}export{s as t};

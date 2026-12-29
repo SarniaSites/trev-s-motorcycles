@@ -8,7 +8,9 @@ import { SANITY, QUERY } from '../content.js';
 
 // Fields the code reads rather than prints. They must stay exactly as typed, with no hidden edit markers inside them.
 const PLAIN = new Set(['slug', 'category', 'status', 'group', 'url', 'days', 'date', 'noticeUntil', 'open', 'close', 'openAgain', 'closeAgain', 'phone', 'email', 'alt', '_id', '_type', '_key']);
-const studioUrl = new URL(`${document.documentElement.dataset.root || './'}studio/`, location.href).pathname.replace(/\/$/, '');
+// The editor lives on Sanity. The older copy in /studio/ still works while it exists.
+const HOSTED = 'https://trevs-motorcycles.sanity.studio', own = location.ancestorOrigins?.[0] === location.origin;
+const studioUrl = own ? new URL(`${document.documentElement.dataset.root || './'}studio/`, location.href).pathname.replace(/\/$/, '') : HOSTED;
 
 export function start(draw) {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${document.documentElement.dataset.root || './'}assets/js/main.css`; document.head.append(css);

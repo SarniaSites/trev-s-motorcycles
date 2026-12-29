@@ -1,0 +1,1 @@
+import{iS as e,xC as r}from"./s-Q9idR8WS.js";import{n,t}from"./s-CSyAoZvT.js";var i=r(),a=e();function o(e){let r=i.c(5),{language:o,value:s}=e,c;if(!n(o)){let e;return r[0]===s?e=r[1]:(e=a.jsx(`code`,{children:s}),r[0]=s,r[1]=e),e}return r[2]!==o||r[3]!==s?(c=a.jsx(t,{inline:!0,language:o,value:s}),r[2]=o,r[3]=s,r[4]=c):c=r[4],c}export{o as default};
