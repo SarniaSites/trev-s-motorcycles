@@ -1,0 +1,24 @@
+{
+  "name": "trev-s-motorcycles",
+  "private": true,
+  "type": "module",
+  "description": "Trev's website: static pages, with the content in Sanity",
+  "scripts": {
+    "css": "tailwindcss -i src/styles.css -o assets/css/styles.css --minify",
+    "js": "rm -rf assets/js && esbuild src/js/main.js --bundle --splitting --format=esm --minify --target=es2022 --define:process.env.NODE_ENV=\\\"production\\\" --entry-names=[name] --chunk-names=[name]-[hash] --outdir=assets/js",
+    "pages": "node src/site.mjs",
+    "build": "npm run css && npm run js && npm run pages",
+    "build:live": "npm run css && npm run js && node src/site.mjs --fetch",
+    "studio": "cd _studio && npm install && npx vite build"
+  },
+  "devDependencies": {
+    "@sanity/client": "^8.18.0",
+    "@sanity/core-loader": "^2.3.2",
+    "@sanity/visual-editing": "^6.3.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "styled-components": "^6.7.0",
+    "tailwindcss": "^3.4.19"
+  }
+}

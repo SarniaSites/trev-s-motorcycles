@@ -1,0 +1,1 @@
+import{ki as e,rl as t,tl as n,xf as r}from"./s-B-pXDZF_.js";function i(i){return t(i)?`published`:n(i)?`drafts`:e(i)?r(i._id):typeof i==`string`?i:`drafts`}export{i as t};

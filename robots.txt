@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /studio/
+Sitemap: https://sarniasites.github.io/trev-s-motorcycles/sitemap.xml

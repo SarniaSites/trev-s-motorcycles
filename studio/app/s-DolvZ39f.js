@@ -1,0 +1,1 @@
+import{r}from"./s-BLXQ4ufn.js";import{$v as t,CC as n}from"./s-B-pXDZF_.js";var e=r(n(),1);function i(){return e.use(t)}export{i as t};

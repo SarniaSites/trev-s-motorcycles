@@ -1,0 +1,1 @@
+import{k_ as e}from"./s-B-pXDZF_.js";function t(n,r){let i=r.split(`.`),a=i[0];if(a&&e(n)){let e=n.fields.find(e=>e.name===a);if(e){let n=i.slice(1).join(`.`);return n?t(e.type,n):e}}}export{t};
