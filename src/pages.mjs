@@ -28,7 +28,7 @@ const reviews = (c) => `<section class="sec paper"><div class="wrap sec-head"><h
 const tile = (c, { slug, title, key, photo, alt, vt, cls }) => `<a class="tile ${cls}" href="${c.to(slug)}" data-rise>${c.img(photo, alt, { sizes: '(min-width: 1024px) 50vw, 100vw', vt })}<span class="tile-text"><b>${title}</b>${c.text(key, { tag: 'span', cls: 'tile-sub' })}</span><span class="tile-go">${arrow()}</span></a>`;
 const home = (c) => `<section class="hero hero-home">${c.img('stock/ride', 'Motorcyclist riding along an open road at dusk with the headlight on', { sizes: '(min-width: 1024px) 126vw, 100vw', cls: 'hero-photo settle', eager: true, tall: true })}
 <div class="wrap hero-text"><h1 data-lines>${c.lines('Fuel and', 'motorcycle gear')}</h1><p class="hero-place">${wedge()}Vale, Guernsey</p>${c.text('home.intro', { cls: 'hero-sub' })}
-<div class="btns"><a class="btn btn-amber" href="${c.to('fuel')}"><span>Fuel</span>${arrow()}</a><a class="btn btn-ghost" href="${c.to('gear')}"><span>See the bike gear</span></a></div></div></section>
+<div class="btns"><a class="btn btn-amber" href="${c.to('fuel')}"><span>See our fuel</span>${arrow()}</a><a class="btn btn-ghost" href="${c.to('gear')}"><span>See the bike gear</span></a></div></div></section>
 
 <section class="sec sec-stock"><div class="wrap sec-head"><h2 data-rise>On offer and in the shop</h2>${railNav('stock', `<a class="btn btn-ink btn-small" href="${c.to('gear')}"><span>All bike gear</span></a>`)}</div>
 ${c.slot('featured', { cls: 'rail rail-stock', attrs: 'data-rail="stock"' })}<div class="wrap only-phone"><a class="btn btn-ink btn-wide" href="${c.to('gear')}"><span>All bike gear</span>${arrow()}</a></div></section>
@@ -59,14 +59,14 @@ ${visit(c)}`;
 const gear = (c) => `${hero(c, { photo: 'stock/visor', alt: 'Rider in a black helmet with an amber visor', title: ['Bike gear'], key: 'gear.intro', vt: 'gear', cls: 'at-visor' })}
 <section class="sec shop-floor"><div class="wrap">${c.slot('filters', { cls: 'filters', attrs: 'role="group" aria-label="Choose what to show" data-filters' })}<p class="count" data-count aria-live="polite">${c.C.products.length} items. If there’s no price on something, ask in the shop or give us a ring.</p>
 ${c.slot('grid', { cls: 'grid', attrs: 'data-grid' })}</div></section>
-${band(c, { photo: 'stock/garage', alt: 'Black motorcycle in a dark garage', cls: 'band-garage' }, `<h2 data-rise>New to riding?</h2>${c.text('gear.newRiders')}<div class="btns"><a class="btn btn-white" href="${c.to('contact')}"><span>Hours and how to find us</span>${arrow()}</a></div>`)}
+${band(c, { photo: 'stock/garage', alt: 'Black motorcycle in a dark garage', cls: 'band-garage' }, `<h2 data-rise>If you’re new to riding</h2>${c.text('gear.newRiders')}<div class="btns"><a class="btn btn-white" href="${c.to('contact')}"><span>Hours and how to find us</span>${arrow()}</a></div>`)}
 <section class="sec"><div class="wrap half"><div class="half-photo" data-wipe>${c.img('shop/alpinestars-boxes', 'Tall stacks of Alpinestars boot boxes by the shop door', { sizes: '(min-width: 1024px) 44vw, 100vw' })}</div>
 <div class="half-text">${label('Sizes')}<h2 data-rise>Bigger sizes</h2>${c.text('gear.sizes')}${c.go('special-orders', 'Order your size')}</div></div></section>`;
 
 // ---- fuel ------------------------------------------------------------------------------------------
 const seen = [['race-bike', 'A grey bike with a chequered helmet on the seat', 'Parked up outside'], ['army-truck', 'An old US Army truck next to the fuel pumps', 'An army truck at the pumps'], ['beetle', 'A red Volkswagen Beetle convertible', 'A red Beetle, roof down'], ['armoured-car', 'An armoured car with two people in it on the forecourt', 'An armoured car, why not'], ['trev-waving', 'Trev waving from the window of a pale blue classic car', 'Trev in something blue']];
 const fuel = (c) => `${hero(c, { photo: 'stock/nozzle', alt: 'Gloved hands holding a fuel nozzle', title: ['Attended fuel'], key: 'fuel.intro', vt: 'fuel', cls: 'hero-tall at-nozzle' })}
-<section class="sec picker" data-picker><div class="wrap"><div class="picker-head"><h2 data-rise>What are you filling?</h2><div class="drives" role="group" aria-label="What are you filling?">${DRIVES.map(([k, name]) => `<button type="button" data-drive="${k}" aria-pressed="false">${name}</button>`).join('')}</div></div>
+<section class="sec picker" data-picker><div class="wrap"><div class="picker-head"><h2 data-rise>Find the right fuel</h2><div class="drives" role="group" aria-label="What are you filling?">${DRIVES.map(([k, name]) => `<button type="button" data-drive="${k}" aria-pressed="false">${name}</button>`).join('')}</div></div>
 ${c.slot('fuels', { tag: 'ul', cls: 'tanks', look: 'tanks' })}<p class="picker-say" data-say aria-live="polite">Not sure which one? Ask us at the pump.</p></div></section>
 
 <section class="how"><div class="wrap how-grid"><div class="how-photo" data-wipe>${c.img('shop/morini', 'Red Moto Morini parked by the Rubis pumps at Trev’s', { sizes: '(min-width: 1024px) 46vw, 100vw' })}</div>
@@ -84,7 +84,7 @@ const shop = (c) => `${hero(c, { photo: 'stock/stove', alt: 'Log burner alight i
 <section class="sec paper"><div class="wrap half"><div class="jim-photos"><div data-wipe>${c.img('shop/veg-stand', 'Watermelons, marrows, squash and bagged veg on the stand outside the shop', { sizes: '(min-width: 1024px) 26vw, 55vw' })}</div><div data-wipe>${c.img('shop/veg-winter', 'Carrots, parsnips, leeks and squash on the stand', { sizes: '(min-width: 1024px) 20vw, 40vw' })}</div></div>
 <div class="half-text">${label('Grown in Guernsey')}<h2 data-rise>Farmer Jim’s fruit and veg</h2>${c.text('shop.veg')}</div></div></section>
 <section class="sec"><div class="wrap"><h2 data-rise>Milk, eggs and everyday bits</h2><div class="goods-all">${c.slot('items', { tag: 'ul', cls: 'goods', group: 'fresh' })}${c.slot('items', { tag: 'ul', cls: 'goods', group: 'everyday' })}</div></div></section>
-${band(c, { photo: 'stock/filling', alt: 'A hand filling up a dark car at the pump', cls: 'band-filling' }, `<h2 data-rise>Filling up as well?</h2><p>We’ll do that for you while you’re in the shop.</p><div class="btns"><a class="btn btn-white" href="${c.to('fuel')}"><span>Fuel at Trev’s</span>${arrow()}</a></div>`)}`;
+${band(c, { photo: 'stock/filling', alt: 'A hand filling up a dark car at the pump', cls: 'band-filling' }, `<h2 data-rise>Fill up while you’re here</h2><p>We’ll do that for you while you’re in the shop.</p><div class="btns"><a class="btn btn-white" href="${c.to('fuel')}"><span>Fuel at Trev’s</span>${arrow()}</a></div>`)}`;
 
 // ---- special orders --------------------------------------------------------------------------------
 const orders = (c) => `${hero(c, { photo: 'stock/ducati', alt: 'Red sports bike parked at night with its lights on', title: ['Special orders'], key: 'orders.intro', vt: 'orders', cls: 'at-ducati' })}

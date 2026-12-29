@@ -1,0 +1,37 @@
+{
+ "ride": {
+  "source": "https://images.unsplash.com/photo-1617046916956-a53097f577dd",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "nozzle": {
+  "source": "https://images.unsplash.com/photo-1695018853443-f14293eac293",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "filling": {
+  "source": "https://images.unsplash.com/photo-1629241290025-6bb716261f5f",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "visor": {
+  "source": "https://images.unsplash.com/photo-1611004061856-ccc3cbe944b2",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "stove": {
+  "source": "https://images.unsplash.com/photo-1605357625516-575fec3e086b",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "ducati": {
+  "source": "https://images.unsplash.com/photo-1698695290237-5c7be2bd52a8",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "garage": {
+  "source": "https://images.unsplash.com/photo-1614888441179-9e21cfd014d9",
+  "licence": "Unsplash",
+  "stock": true
+ }
+}

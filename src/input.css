@@ -77,11 +77,11 @@ main p a:not(.btn, .go) { font-weight: 560; text-decoration: underline; text-dec
 .hero-inner h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.9rem); }
 .hero-place { display: flex; align-items: center; gap: .55rem; margin-top: 1.1rem; font-weight: 600; font-stretch: 105%; font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem); letter-spacing: -.02em; }
 .hero-sub { margin-top: 1rem; max-width: 33rem; font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); line-height: 1.5; color: rgba(255, 255, 255, .9); }
-.hero-home .btns { display: grid; grid-template-columns: 1fr 1.35fr; }
+.hero-home .btns { display: grid; grid-template-columns: 1fr 1.1fr; } .hero-home .btn { padding-inline: .8rem; }
 .band { min-height: 78svh; } .band-text { padding-block: 5rem 3rem; } .band-text > p, .fuelband-text > p:not(.label) { margin-top: 1rem; max-width: 32rem; font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); line-height: 1.5; color: rgba(255, 255, 255, .9); }
 @media (min-width: 768px) {
   .hero::after, .band::after { background: linear-gradient(180deg, rgba(10, 10, 12, .55), rgba(10, 10, 12, 0) 22%), linear-gradient(90deg, rgba(10, 10, 12, .84), rgba(10, 10, 12, .56) 38%, rgba(10, 10, 12, 0) 68%), linear-gradient(0deg, rgba(10, 10, 12, .5), rgba(10, 10, 12, 0) 42%); }
-  .hero-home .btns { display: flex; } .hero-home { align-items: center; } .hero-home .hero-text { padding-top: var(--header-h); padding-bottom: 0; }
+  .hero-home .btns { display: flex; } .hero-home .btn { padding-inline: 1.4rem; } .hero-home { align-items: center; } .hero-home .hero-text { padding-top: var(--header-h); padding-bottom: 0; }
   .hero-home .hero-photo { left: 0; right: auto; width: 140%; max-width: none; object-position: 50% 46%; }
   .hero-text { padding-bottom: 4.25rem; } .hero-inner { min-height: min(62svh, 40rem); } .hero-tall { min-height: min(78svh, 52rem); }
   .band { min-height: min(86svh, 50rem); align-items: center; } .band-text { padding-block: 6rem; }
@@ -133,7 +133,7 @@ main p a:not(.btn, .go) { font-weight: 560; text-decoration: underline; text-dec
 /* fuel on the home page: a full screen at the pump, with the four fuels along the bottom */
 .fuelband { flex-direction: column; align-items: stretch; }
 .fuelband-photo { height: 74svh; } .fuelband::after { content: ''; position: absolute; inset: 0 0 auto; height: 74svh; z-index: -1; background: linear-gradient(0deg, var(--ink) 1%, rgba(12, 12, 14, .72) 40%, rgba(12, 12, 14, .12) 80%); }
-.fuelband-in { padding-block: 40svh var(--sec); } .fuelband .label { color: #fff; } .fuelband h2 { font-size: clamp(2.5rem, 1.6rem + 3.9vw, 5rem); line-height: .99; }
+.fuelband-in { padding-block: 40svh var(--sec); } .fuelband .label { color: #fff; } .fuelband h2 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem); line-height: .99; }
 .board { margin-top: 2.5rem; display: grid; } .fuel { position: relative; padding: 1.15rem 0 1.2rem; display: grid; align-content: start; }
 .fuel::before, .fuel::after, .steps li::before, .steps li::after { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: rgba(255, 255, 255, .24); } .fuel::after, .steps li::after { background: var(--amber); transform-origin: 0 50%; }
 .js [data-fill] > ::after { transform: scaleX(0); transition: transform 1.5s var(--ease); } .js [data-fill].in > ::after { transform: none; } [data-fill] > :nth-child(2)::after { transition-delay: .18s; } [data-fill] > :nth-child(3)::after { transition-delay: .36s; } [data-fill] > :nth-child(4)::after { transition-delay: .54s; }
