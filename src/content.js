@@ -23,6 +23,8 @@ export const QUERY = `{
 export const liveUrl = () => `https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}?perspective=published&query=${encodeURIComponent(QUERY)}`;
 
 export const CATEGORIES = { helmets: 'Helmets', jackets: 'Jackets', gloves: 'Gloves', trousers: 'Trousers and jeans', boots: 'Boots', cleaning: 'Cleaning and lubes', covers: 'Bike covers', garage: 'Garage and tools' };
+// "What are you filling?" on the fuel page: [key, button, which fuels]
+export const DRIVES = [['bike', 'Motorbike', ['f-unleaded']], ['car', 'Petrol car', ['f-unleaded']], ['classic', 'Classic car', ['f-unleaded']], ['diesel', 'Diesel car or van', ['f-diesel', 'f-rd100']], ['boat', 'Diesel boat', ['f-marine']], ['plant', 'Tractor or digger', ['f-marine']]];
 export const TOP_TO_TOE = ['helmets', 'jackets', 'gloves', 'trousers', 'boots'];
 
 // ---- helpers -----------------------------------------------------------------------------------
@@ -33,6 +35,8 @@ const edit = (doc, path) => (globalThis.__edit && doc?._id ? ` data-sanity="${es
 export const WEDGE = 'M35 0 100 2.5 50 100 0 98Z'; // the apostrophe from the TREV'S sign, on a 100 x 100 grid
 export const wedge = (cls = '') => `<svg class="wedge ${cls}" viewBox="0 0 100 100" aria-hidden="true"><path d="${WEDGE}"/></svg>`;
 export const arrow = (back) => `<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="${back ? 'M20 12H5m7-7-7 7 7 7' : 'M4 12h15m-7-7 7 7-7 7'}"/></svg>`;
+export const tick = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const plus = '<svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const quoteMark = `<svg class="quote-mark" viewBox="0 0 200 100" aria-hidden="true"><path d="${WEDGE}"/><path transform="translate(92)" d="${WEDGE}"/></svg>`;
 
 /** Sanity image address at a given size. Crops round the hotspot when a height is given. */
@@ -79,9 +83,8 @@ export function productCard(p, { r = './', eager = false } = {}) {
   const ph = p.photos?.[0];
   return `<a class="card" href="${r}gear/?item=${encodeURIComponent(p.slug)}" data-item="${esc(p.slug)}" data-cat="${esc(p.category)}">
 <span class="card-photo"${edit(p, 'photos')}>${ph ? photoImg(ph, p.title, { eager }) : wedge('card-blank')}${p.status === 'sold' ? '<span class="tag tag-dark">Sold out</span>' : p.status === 'order' ? '<span class="tag tag-dark">To order</span>' : p.wasPrice > p.price ? '<span class="tag">Offer</span>' : ''}</span>
-<span class="card-title">${esc(p.title)}</span>
-<span class="card-price"${edit(p, 'price')}>${priceHTML(p)}</span>
-${p.offer ? `<span class="card-offer">${esc(p.offer)}</span>` : ''}</a>`;
+<span class="card-body"><span class="card-title">${esc(p.title).replace(/\S+-\d\S*/g, '<span class="nb">$&</span>')}</span>${p.offer ? `<span class="card-offer">${esc(p.offer)}</span>` : ''}
+<span class="card-foot"><span class="card-price"${edit(p, 'price')}>${priceHTML(p)}</span><span class="card-go">${arrow()}</span></span></span></a>`;
 }
 /** The panel that opens when you tap an item */
 export function productSheet(p, { r = '../', phone = '' } = {}) {
@@ -92,8 +95,8 @@ ${ph.length > 1 ? `<div class="sheet-thumbs">${ph.map((x, i) => `<button type="b
 <p class="sheet-price">${priceHTML(p)}</p>${p.offer ? `<p class="sheet-offer">${esc(p.offer)}</p>` : ''}
 ${p.summary ? `<p class="sheet-summary">${esc(p.summary)}</p>` : ''}
 ${p.sizes?.length ? `<p class="sheet-sizes"><b>${p.category === 'garage' ? 'Comes in' : 'Sizes in stock'}</b> ${p.sizes.map((s) => `<span>${esc(s)}</span>`).join('')}</p>` : ''}
-<p class="sheet-stock" data-status="${esc(p.status || 'in')}">${wedge()}${label}</p>
-<div class="sheet-actions"><a class="btn btn-yellow" href="${r}contact/?about=${encodeURIComponent(p.title)}#message"><span>Ask about this</span></a><a class="btn btn-line" href="tel:${esc(String(phone).replace(/\s/g, ''))}"><span>Ring ${esc(phone)}</span></a></div>
+<p class="sheet-stock" data-status="${esc(p.status || 'in')}">${tick}${label}</p>
+<div class="sheet-actions"><a class="btn btn-amber" href="${r}contact/?about=${encodeURIComponent(p.title)}#message"><span>Ask about this</span></a><a class="btn btn-line" href="tel:${esc(String(phone).replace(/\s/g, ''))}"><span>Ring ${esc(phone)}</span></a></div>
 <button type="button" class="sheet-share" data-share>Copy a link to this</button></div>`;
 }
 
@@ -123,19 +126,28 @@ export const SLOTS = {
   toe: (c, o) => {
     const rows = TOP_TO_TOE.map((k) => ({ k, list: c.products.filter((p) => p.category === k && p.photos?.length && p.status !== 'sold') })).filter((x) => x.list.length);
     return `<ul class="toe-list">${rows.map(({ k, list }, i) => `<li><button type="button" data-toe="${k}" aria-pressed="${!i}"><span>${CATEGORIES[k].replace(' and jeans', '')}</span></button></li>`).join('')}</ul>
-<div class="toe-stage">${rows.map(({ k, list }, i) => { const p = list.find((x) => !x.featured) || list[0]; return `<a class="toe-panel${i ? '' : ' is-on'}" data-toe-panel="${k}" href="${o.r}gear/?show=${k}" ${i ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="toe-photo">${photoImg(p.photos[0], p.title, { w: 760, sizes: '(min-width: 1024px) 560px, 90vw' })}</span><span class="toe-cap"><b>${esc(p.title)}</b><span class="go">All ${CATEGORIES[k].toLowerCase()} ${wedge()}</span></span></a>`; }).join('')}</div>`;
+<div class="toe-stage">${rows.map(({ k, list }, i) => { const p = list.find((x) => !x.featured) || list[0]; return `<a class="toe-panel${i ? '' : ' is-on'}" data-toe-panel="${k}" href="${o.r}gear/?show=${k}" ${i ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="toe-photo">${photoImg(p.photos[0], p.title, { w: 760, sizes: '(min-width: 1024px) 560px, 90vw' })}</span><span class="toe-cap"><b>${esc(p.title)}</b><span class="go">All ${CATEGORIES[k].toLowerCase()} ${arrow()}</span></span></a>`; }).join('')}</div>`;
   },
-  fuels: (c, o) => c.fuels.map((f) => `<li class="fuel"${edit(f, 'price')}><span class="fuel-name">${esc(f.title)}</span>${f.text ? `<span class="fuel-text">${esc(f.text)}</span>` : ''}${typeof f.price === 'number' ? `<span class="fuel-price">${f.price.toFixed(1)}<small>p a litre</small></span>` : ''}</li>`).join(''),
+  // look "board" is the strip of four on the home page, "tanks" the cards that fill up on the fuel page
+  fuels: (c, o) => c.fuels.map((f) => {
+    const price = typeof f.price === 'number' ? `<span class="fuel-price">${f.price.toFixed(1)}<small>p a litre</small></span>` : '';
+    const words = `<span class="fuel-name">${esc(f.title)}</span>${f.text ? `<span class="fuel-text">${esc(f.text)}</span>` : ''}${price}`;
+    if (o.look !== 'tanks') return `<li class="fuel"${edit(f, 'price')}>${words}</li>`;
+    const goes = DRIVES.filter((d) => d[2].includes(f._id)).map((d) => d[1]);
+    return `<li class="tank" data-tank="${esc(f._id)}"${edit(f, 'price')}><span class="tank-fill" aria-hidden="true"></span><div class="tank-in">${words}${goes.length ? `<span class="tank-for">${goes.map((g) => `<i>${g}</i>`).join('')}</span>` : ''}</div></li>`;
+  }).join(''),
   service: (c) => (c.fuel?.service || []).map((t, i) => `<li><span class="step-n">${i + 1}</span><p>${esc(t)}</p></li>`).join(''),
   items: (c, o) => c.items.filter((x) => x.group === o.group).map((x) => `<li class="good">${x.photo?.url ? `<span class="good-photo"${edit(x, 'photo')}><img src="${esc(photoUrl(x.photo, 320))}" width="160" height="160" alt="" loading="lazy" decoding="async"></span>` : `<span class="good-photo">${wedge('card-blank')}</span>`}<span><b>${esc(x.title)}</b>${x.text ? `<span class="good-text">${esc(x.text)}</span>` : ''}${x.price ? `<span class="good-price">${esc(x.price)}</span>` : ''}</span></li>`).join(''),
+  // one product's photo and price, picked by its web address
+  product: (c, o) => { const p = c.products.find((x) => x.slug === o.slug); return p ? productCard(p, { r: o.r }) : ''; },
   suppliers: (c) => (c.orders?.suppliers || []).map((s) => `<li><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join(''),
   story: (c) => (c.about?.story || []).map((t) => `<p>${esc(t)}</p>`).join(''),
-  faqs: (c) => c.faqs.map((q) => `<details class="faq"><summary>${esc(q.question)}${wedge()}</summary><p>${esc(q.answer)}</p></details>`).join(''),
+  faqs: (c) => c.faqs.map((q) => `<details class="faq"><summary>${esc(q.question)}${plus}</summary><p>${esc(q.answer)}</p></details>`).join(''),
   reviews: (c, o) => {
     if (!c.reviews.length) return '';
     const big = c.reviews.find((x) => x.featured) || c.reviews[0], rest = c.reviews.filter((x) => x !== big).slice(0, 4);
-    const card = (x, cls) => `<figure class="review ${cls}">${quoteMark}<blockquote>${esc(x.quote)}</blockquote>${x.name ? `<figcaption>${esc(x.name)}</figcaption>` : ''}</figure>`;
-    return card(big, 'review-big') + rest.map((x, i) => card(x, ['review-white', 'review-yellow', 'review-ink', 'review-white'][i])).join('');
+    const card = (x, cls) => `<figure class="review ${cls}">${quoteMark}<blockquote>${esc(x.quote)}</blockquote>${x.name ? `<figcaption><i aria-hidden="true">${esc(x.name.trim()[0])}</i>${esc(x.name)}</figcaption>` : ''}</figure>`;
+    return card(big, 'review-big') + rest.map((x, i) => card(x, ['', 'review-ink', '', ''][i])).join('');
   },
 };
 /** Plain text, by "page.field" */

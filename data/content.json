@@ -79,7 +79,7 @@
    "_id": "f-diesel",
    "_type": "fuel",
    "price": null,
-   "text": "With no FAME in it.",
+   "text": "No FAME (biodiesel) added.",
    "title": "Low sulphur diesel"
   },
   {
@@ -110,7 +110,7 @@
   "about": "Trev's turned 46 on 13 December 2026. As far as we know, that makes us the oldest bike shop in Guernsey still run by the people who started it.",
   "fuel": "You pull up and we do the filling. If you're on a bike, you can keep your helmet on.",
   "gear": "Helmets, jackets, gloves, trousers and boots, and we specialise in larger sizes. Try things on, ask what you like and take your time.",
-  "intro": "We've run this bike shop and petrol station in the Vale since 1980. Pull in and we'll fill up your tank for you.",
+  "intro": "Pull in and we'll fill it up for you. There's a full bike shop inside too, and we've been here since 1980.",
   "orders": "If it isn't on the shelf we can order it from Oxford Products, Bike-It or Hoco Parts, and you collect it from the shop.",
   "shop": "Farmer Jim's veg, Guernsey milk and eggs, coal, logs, the papers and a packet of biscuits. We're open Sundays too."
  },
@@ -130,22 +130,6 @@
    "price": null,
    "text": "Long-burning coal for the colder months.",
    "title": "Coal"
-  },
-  {
-   "_id": "s-veg",
-   "_type": "shopItem",
-   "group": "fresh",
-   "photo": {
-    "_key": null,
-    "alt": null,
-    "h": 2048,
-    "hotspot": null,
-    "url": "https://cdn.sanity.io/images/1rp1zhdp/production/d5225c0a0b8603cc2d9287f2fa6944370722b35c-1536x2048.jpg",
-    "w": 1536
-   },
-   "price": null,
-   "text": "Grown in Guernsey without chemicals. It changes with the season.",
-   "title": "Farmer Jim's fruit and veg"
   },
   {
    "_id": "s-papers",

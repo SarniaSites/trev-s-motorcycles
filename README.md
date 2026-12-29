@@ -27,6 +27,23 @@ Plain HTML pages, made by one script from content in Sanity. Each visit also fet
     FORM_EMAIL=name@example.com npm run build  # switch the forms on
 
 ## Brand
-Everything comes from his A-board and shop sign. Blue `#1841A9`, yellow `#F8D81A`, dark navy `#0B1430`. The slanted apostrophe in TREV'S is the shape used for buttons, photo edges, list markers, quote marks and the menu. League Spartan for headings, Albert Sans for text, both self-hosted.
+Black, white and a warm grey, with one accent: amber `#FFC629`, the yellow lettering on his sign warmed up a little. Amber means "press this" or "filling up". Buttons fill from the bottom, lines on the fuel board fill across, and on the fuel page the right fuel fills up when you tap what you drive. The small slanted mark is the apostrophe from the TREV'S sign.
 
-Every photo is Trev's own, from his Facebook page or his current website. There are no stock photos.
+Type is Hubot Sans, self-hosted. The numbers and capital I come from its sister font Mona Sans, because Hubot's zero has a slash through it.
+
+## Photos
+Full-screen photos have a portrait crop (`-tall.webp`) that phones use.
+
+Stock, from Unsplash (free licence), all in `images/stock/`. Swap these if Trev gets better ones of his own:
+
+| File | Where |
+|---|---|
+| `ride` | Home hero, contact page band, share image |
+| `nozzle` | Fuel page hero, home tile |
+| `filling` | Home fuel section, coal page band |
+| `visor` | Bike gear hero, home tile, fuel page band |
+| `stove` | Coal page hero, home band |
+| `ducati` | Special orders hero, home tile |
+| `garage` | Bike gear page band |
+
+Everything in `images/shop/` is Trev's own, from his Facebook page or his current website.

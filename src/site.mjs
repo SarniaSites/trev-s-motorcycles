@@ -4,7 +4,7 @@
 //   FORM_EMAIL=someone@example.com npm run build     switches the forms on and sends them to that address
 import fs from 'node:fs';
 import path from 'node:path';
-import { SLOTS, textAt, liveUrl, WEDGE, wedge, CATEGORIES, photoUrl, esc } from './content.js';
+import { arrow, SLOTS, textAt, liveUrl, WEDGE, wedge, CATEGORIES, photoUrl, esc } from './content.js';
 
 export const S = {
   url: 'https://sarniasites.github.io/trev-s-motorcycles/', // change to https://trevs.co.uk/ when it goes live, then npm run build
@@ -16,7 +16,7 @@ export const S = {
   mapEmbed: 'https://maps.google.com/maps?q=49.497274,-2.520247&z=16&output=embed',
   review: 'https://www.google.com/search?q=Trevs+Motors#lrd=0x480d72a96b5f7035:0xc22a94ce6cb0bc27,3',
   formEmail: process.env.FORM_EMAIL || '', // where the forms go. Left empty, a form asks people to ring instead
-  fonts: ['assets/fonts/league-spartan.woff2', 'assets/fonts/albert-sans.woff2'],
+  fonts: ['assets/fonts/hubot-sans.woff2', 'assets/fonts/numbers.woff2'],
 };
 if (process.argv.includes('--fetch')) {
   const r = await fetch(liveUrl());
@@ -30,16 +30,18 @@ const V = Date.now().toString(36);
 const ctx = (p) => {
   const depth = p.file.split('/').length - 1, r = depth ? '../'.repeat(depth) : './';
   const to = (slug) => (slug === '' ? r : `${r}${slug}/`);
-  const img = (name, alt, { sizes = '(min-width: 768px) 50vw, 100vw', cls = '', eager = false, vt = '' } = {}) => {
+  const img = (name, alt, { sizes = '(min-width: 768px) 50vw, 100vw', cls = '', eager = false, vt = '', tall = false } = {}) => {
     const [w, h] = size(`images/${name}.webp`), [sw] = size(`images/${name}-sm.webp`);
-    return `<img src="${r}images/${name}.webp" srcset="${r}images/${name}-sm.webp ${sw}w, ${r}images/${name}.webp ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" class="${vt ? 'pic ' : ''}${cls}"${vt ? ` style="view-transition-name:pic-${vt}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    const tag = `<img src="${r}images/${name}.webp" srcset="${r}images/${name}-sm.webp ${sw}w, ${r}images/${name}.webp ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" class="${vt ? 'pic ' : ''}${cls}"${vt ? ` style="view-transition-name:pic-${vt}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    // full-screen photos have a portrait crop, so a phone gets a sharp one that fills the height
+    return tall && fs.existsSync(`images/${name}-tall.webp`) ? `<picture><source media="(max-width: 767px)" srcset="${r}images/${name}-tall.webp">${tag}</picture>` : tag;
   };
   const lines = (...l) => l.map((t) => `<span class="ln"><span>${t}</span></span>`).join(' ');
   /** a piece of the page that Sanity fills in */
   const slot = (key, { tag = 'div', cls = '', attrs = '', ...opts } = {}) => `<${tag} class="${cls}" data-slot="${key}"${Object.entries(opts).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')} ${attrs}>${SLOTS[key](C, { r, build: true, ...opts })}</${tag}>`;
   /** a line of text that Sanity fills in */
   const text = (key, { tag = 'p', cls = '', attrs = '' } = {}) => `<${tag}${cls ? ` class="${cls}"` : ''} data-t="${key}" ${attrs}>${esc(textAt(C, key))}</${tag}>`;
-  const go = (slug, label, cls = '') => `<a class="go ${cls}" href="${to(slug)}">${label} ${wedge()}</a>`;
+  const go = (slug, label, cls = '') => `<a class="go ${cls}" href="${to(slug)}">${label} ${arrow()}</a>`;
   return { r, to, img, lines, slot, text, go, S, C, page: p };
 };
 function size(f) {
@@ -64,21 +66,21 @@ const header = (c) => `<header class="site-header" data-header>${c.slot('notice'
 <div class="wrap bar"><a class="logo" href="${c.to('')}" aria-label="Trev's, home">${logo}</a>
 <nav class="top-nav" aria-label="Main">${nav.map((q) => `<a href="${c.to(q.slug)}"${here(c.page, q)}>${q.nav}</a>`).join('')}</nav>
 <a class="head-icon head-fb" href="${S.facebook}" target="_blank" rel="noopener" aria-label="Trev's on Facebook">${ICON.fb}</a>
-<a class="btn btn-yellow head-call" href="tel:${S.tel}"><span>${S.telShow}</span></a>
+<a class="btn btn-amber head-call" href="tel:${S.tel}"><span>${S.telShow}</span></a>
 <a class="head-icon head-phone" href="tel:${S.tel}" aria-label="Ring ${S.telShow}">${ICON.phone}</a>
-<button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu"><span>Menu</span>${wedge()}</button></div></header>
-<div class="menu" id="menu" data-menu><div class="menu-top"><a class="logo" href="${c.to('')}" aria-label="Trev's, home">${logo}</a><button class="menu-btn" type="button" data-menu-close><span>Close</span>${wedge()}</button></div>
+<button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 10h22M3 18h22"/></svg><span class="sr">Menu</span></button></div></header>
+<div class="menu" id="menu" data-menu><div class="menu-top"><a class="logo" href="${c.to('')}" aria-label="Trev's, home">${logo}</a><button class="menu-btn" type="button" data-menu-close><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m6 6 16 16M22 6 6 22"/></svg><span class="sr">Close</span></button></div>
 <nav aria-label="Menu"><a href="${c.to('')}"${c.page.slug === '' ? ' aria-current="page"' : ''}>Home</a>${nav.map((q) => `<a href="${c.to(q.slug)}"${here(c.page, q)}>${q.nav}</a>`).join('')}</nav>
 <div class="menu-foot"><a href="tel:${S.tel}">${S.telShow}</a><a href="${S.facebook}" target="_blank" rel="noopener">Facebook</a></div></div>`;
 const footer = (c) => `${c.page.noindex ? '' : `<div class="actionbar" data-actionbar><a class="ab-call" href="tel:${S.tel}">Ring us</a><a class="ab-dir" href="${S.maps}" target="_blank" rel="noopener">Directions</a></div>`}
 <footer class="foot"><div class="wrap">
-${c.page.slug === 'contact' || c.page.noindex ? '' : `<div class="foot-cta"><svg class="foot-wedge" viewBox="-2 -2 104 104" aria-hidden="true" data-draw><path pathLength="1" d="${WEDGE}"/></svg><h2>Route du Passeur,<br>Vale</h2>${c.slot('today', { tag: 'p', cls: 'foot-today' })}<div class="btns"><a class="btn btn-yellow" href="tel:${S.tel}"><span>Ring ${S.telShow}</span></a><a class="btn btn-glass" href="${S.maps}" target="_blank" rel="noopener"><span>Get directions</span></a></div></div>`}
-<div class="foot-grid"><div><a class="logo" href="${c.to('')}" aria-label="Trev's, home">${logo}</a><p>Motorcycle gear, attended fuel and a corner shop in the Vale, Guernsey.</p></div>
+${c.page.slug === 'contact' || c.page.noindex ? '' : `<div class="foot-cta"><svg class="foot-wedge" viewBox="-2 -2 104 104" aria-hidden="true" data-draw><path pathLength="1" d="${WEDGE}"/></svg><h2>Route du Passeur,<br>Vale</h2>${c.slot('today', { tag: 'p', cls: 'foot-today' })}<div class="btns"><a class="btn btn-amber" href="tel:${S.tel}"><span>Ring ${S.telShow}</span></a><a class="btn btn-ghost" href="${S.maps}" target="_blank" rel="noopener"><span>Get directions</span></a></div></div>`}
+<div class="foot-grid"><div><a class="logo" href="${c.to('')}" aria-label="Trev's, home">${logo}</a><p>Attended fuel, motorcycle gear and a corner shop in the Vale, Guernsey.</p></div>
 <nav aria-label="Footer"><h3>Pages</h3>${nav.map((q) => `<a href="${c.to(q.slug)}">${q.nav}</a>`).join('')}</nav>
 <div><h3>Opening hours</h3>${c.slot('hours', { tag: 'dl', cls: 'foot-hours' })}</div>
 <div><h3>Get in touch</h3><a href="tel:${S.tel}">${S.telShow}</a><a href="mailto:${S.email}">${S.email}</a><a href="${S.facebook}" target="_blank" rel="noopener">Facebook</a><p>Route du Passeur, Vale<br>Guernsey GY3 5JP</p></div></div>
 <div class="foot-end"><p>&copy; <span data-year>${new Date().getFullYear()}</span> Trev's</p>${credit}</div></div></footer>
-<dialog class="sheet" data-sheet aria-labelledby="sheet-title"><button type="button" class="sheet-close" data-sheet-close aria-label="Close">${wedge()}<span>Close</span></button><div data-sheet-body></div></dialog>`;
+<dialog class="sheet" data-sheet aria-labelledby="sheet-title"><button type="button" class="sheet-close" data-sheet-close aria-label="Close"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m7 7 14 14M21 7 7 21"/></svg></button><div data-sheet-body></div></dialog>`;
 
 const openHours = (C.settings?.hours || []).flatMap((h) => [[h.open, h.close], [h.openAgain, h.closeAgain]].filter(([a, b]) => a && b).map(([a, b]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: a, closes: b })));
 const jsonld = (p) => {
@@ -90,12 +92,12 @@ const jsonld = (p) => {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': out }).replace(/</g, '\\u003c');
 };
 const head = (c) => { const p = c.page, url = S.url + (p.slug ? p.slug + '/' : ''), og = S.url + 'images/og-image.jpg'; const [hw] = p.hero ? size(`images/${p.hero}.webp`) : [0], [hs] = p.hero ? size(`images/${p.hero}-sm.webp`) : [0];
-  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B1430">
+  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0C0C0E">
 <script>document.documentElement.classList.add('js')</script>${p.slug === '404' ? `<script>(function(){var m=location.pathname.match(/^(.*?\\/studio)\\/./);if(m)location.replace(m[1]+'/?go='+encodeURIComponent(location.pathname+location.search+location.hash))})()</script>` : ''}${p.base ? `<base href="${new URL(S.url).pathname}">` : ''}
 <title>${esc(p.title)}</title><meta name="description" content="${esc(p.desc)}">${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Trev's"><meta property="og:locale" content="en_GB"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Trev's, motorcycle gear and fuel in the Vale, Guernsey"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${c.r}images/favicon.ico" sizes="32x32"><link rel="icon" href="${c.r}images/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${c.r}images/apple-touch-icon.png"><link rel="manifest" href="${c.r}images/site.webmanifest">
-${S.fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${c.r}${f}" crossorigin>`).join('')}${p.hero ? `<link rel="preload" as="image" href="${c.r}images/${p.hero}.webp" imagesrcset="${c.r}images/${p.hero}-sm.webp ${hs}w, ${c.r}images/${p.hero}.webp ${hw}w" imagesizes="100vw" fetchpriority="high">` : ''}<link rel="preconnect" href="https://cdn.sanity.io">
+${S.fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${c.r}${f}" crossorigin>`).join('')}${p.hero ? `${fs.existsSync(`images/${p.hero}-tall.webp`) ? `<link rel="preload" as="image" href="${c.r}images/${p.hero}-tall.webp" media="(max-width: 767px)" fetchpriority="high">` : ''}<link rel="preload" as="image" media="(min-width: 768px)" href="${c.r}images/${p.hero}.webp" imagesrcset="${c.r}images/${p.hero}-sm.webp ${hs}w, ${c.r}images/${p.hero}.webp ${hw}w" imagesizes="100vw" fetchpriority="high">` : ''}<link rel="preconnect" href="https://cdn.sanity.io">
 <link rel="stylesheet" href="${c.r}assets/css/styles.css?v=${V}">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target],[download]"}}]},"eagerness":"moderate"}]}</script>
 ${p.noindex ? '' : `<script type="application/ld+json">${jsonld(p)}</script>`}`; };

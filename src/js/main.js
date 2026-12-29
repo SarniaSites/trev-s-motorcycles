@@ -1,6 +1,7 @@
 // Site interactions. Small on purpose: nothing runs on every scroll frame except the header check.
 import './cms.js';
 import './gear.js';
+import { DRIVES } from '../content.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -26,7 +27,8 @@ if (menu) {
 /* things that appear once as you reach them */
 $$('[data-lines]').forEach((h) => $$('.ln', h).forEach((l, i) => l.firstElementChild?.style.setProperty('--i', i)));
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -7% 0px' });
-$$('[data-lines],[data-rise],[data-draw]').forEach((el) => io.observe(el));
+$$('[data-stagger]').forEach((p) => [...p.children].forEach((x, i) => x.style.setProperty('--i', i)));
+$$('[data-lines],[data-rise],[data-draw],[data-wipe],[data-fill]').forEach((el) => io.observe(el));
 
 /* rails: arrows and mouse drag. Touch already works */
 $$('[data-rail]').forEach((rail) => {
@@ -55,6 +57,21 @@ document.addEventListener('click', (e) => {
   });
 });
 if (matchMedia('(hover: hover)').matches) document.addEventListener('pointerover', (e) => { const b = e.target.closest?.('[data-toe][aria-pressed=false]'); if (b) { clearTimeout(b._t); b._t = setTimeout(() => b.matches(':hover') && b.click(), 90); } });
+
+/* fuel page: tap what you drive and the right fuel fills up */
+$$('[data-picker]').forEach((root) => {
+  let drive = null; const say = $('[data-say]', root);
+  const show = () => {
+    if (!drive) return; const names = [];
+    $$('[data-tank]', root).forEach((t) => { const on = drive[2].includes(t.dataset.tank); t.classList.toggle('is-full', on); t.classList.toggle('is-dim', !on); if (on) names.push($('.fuel-name', t).textContent); });
+    $$('[data-drive]', root).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.drive === drive[0])));
+    say.textContent = names.length > 1 ? `${drive[1]}: ${names.join(' or ')}. Ask us at the pump if you’re not sure which.` : names.length ? `${drive[1]}: ${names[0]}. Tell us how much and we’ll fill it up.` : 'Ask us at the pump and we’ll sort it.';
+  };
+  const pick = (k) => { drive = DRIVES.find((d) => d[0] === k); show(); };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-drive]'); if (b) pick(b.dataset.drive); });
+  addEventListener('content', () => requestAnimationFrame(show));
+  new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { o.disconnect(); setTimeout(() => drive || pick('bike'), 350); } }, { threshold: .35 }).observe($('.tanks', root));
+});
 
 /* map loads when it is nearly on screen */
 $$('[data-map]').forEach((m) => new IntersectionObserver((es, o) => { if (!es.some((e) => e.isIntersecting)) return; o.disconnect(); const f = document.createElement('iframe'); f.title = m.dataset.mapTitle; f.src = m.dataset.map; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0'; m.append(f); }, { rootMargin: '300px' }).observe(m));
