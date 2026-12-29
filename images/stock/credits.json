@@ -14,11 +14,6 @@
   "licence": "Unsplash",
   "stock": true
  },
- "stove": {
-  "source": "https://images.unsplash.com/photo-1605357625516-575fec3e086b",
-  "licence": "Unsplash",
-  "stock": true
- },
  "ducati": {
   "source": "https://images.unsplash.com/photo-1698695290237-5c7be2bd52a8",
   "licence": "Unsplash",
@@ -26,6 +21,11 @@
  },
  "garage": {
   "source": "https://images.unsplash.com/photo-1614888441179-9e21cfd014d9",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "coal": {
+  "source": "https://images.unsplash.com/photo-1596394183296-6c20f1da1631",
   "licence": "Unsplash",
   "stock": true
  }

@@ -36,7 +36,5 @@ if (sheet) {
     if (e.target === sheet || e.target.closest('[data-sheet-close]')) return shut();
     const t = e.target.closest('[data-thumb]'), p = c?.products.find((x) => x.slug === openSlug);
     if (t && p) { const ph = p.photos[+t.dataset.thumb], cut = Math.abs(ph.w / ph.h - 1) < 0.16; $('[data-sheet-main]', sheet).innerHTML = `<img class="${cut ? 'is-cutout' : 'is-photo'}" src="${esc(photoUrl(ph, 1000))}" width="${ph.w}" height="${ph.h}" alt="${esc(ph.alt || p.title)}">`; $$('[data-thumb]', sheet).forEach((b) => b.setAttribute('aria-current', String(b === t))); }
-    const s = e.target.closest('[data-share]');
-    if (s) { const u = link('item', openSlug); u.searchParams.delete('show'); u.searchParams.delete('editor'); navigator.clipboard?.writeText(u.href).then(() => { s.textContent = 'Copied'; }).catch(() => { s.textContent = u.href; }); }
   });
 }

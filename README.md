@@ -43,10 +43,10 @@ Stock, from Unsplash (free licence), all in `images/stock/`. Swap these if Trev 
 | `nozzle` | Fuel page hero, home tile |
 | `filling` | Home fuel section, coal page band |
 | `visor` | Bike gear hero, home tile, fuel page band |
-| `stove` | Coal page hero, home band |
+| `coal` | Coal page hero, home band |
 | `ducati` | Special orders hero, home tile |
 | `garage` | Bike gear page band |
 
 Logos in `images/logos/` came from Trev's current website. The supplier logos are in Sanity, so he can change them.
 
-Everything in `images/shop/` is Trev's own, from his Facebook page or his current website. The one exception is the home hero, `forecourt`: Toby had it AI-generated from Street View, then the scrambled lettering was cleaned off. Replace it with a real photo before launch by swapping `forecourt.webp`, `forecourt-sm.webp` (900px wide) and `forecourt-tall.webp` (portrait, for phones). The Contact hero is `doorway`.
+Everything in `images/shop/` is Trev's own, from his Facebook page or his current website. The home hero is `front`: to swap it, replace `front.webp`, `front-sm.webp` (900px wide) and `front-tall.webp` (portrait, for phones). The Contact hero is `doorway`.

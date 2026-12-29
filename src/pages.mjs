@@ -27,7 +27,7 @@ const reviews = (c) => `<section class="sec paper"><div class="wrap sec-head"><h
 
 // ---- home ------------------------------------------------------------------------------------------
 const tile = (c, { slug, title, key, photo, alt, cls }) => `<a class="tile ${cls}" href="${c.to(slug)}" data-rise>${c.img(photo, alt, { sizes: '(min-width: 1024px) 50vw, 100vw' })}<span class="tile-text"><b>${title}</b>${c.text(key, { tag: 'span', cls: 'tile-sub' })}</span><span class="tile-go">${arrow()}</span></a>`;
-const home = (c) => `<section class="hero hero-home">${c.img('shop/forecourt', 'Trev’s shop and fuel pumps on Route du Passeur on a sunny day', { sizes: '100vw', cls: 'hero-photo', eager: true, tall: true })}
+const home = (c) => `<section class="hero hero-home">${c.img('shop/front', 'The front of Trev’s under a blue sky, with the blue Trev’s sign above the door', { sizes: '100vw', cls: 'hero-photo', eager: true, tall: true })}
 <div class="wrap hero-text"><h1>${c.lines('Fuel and', 'motorcycle gear')}</h1><p class="hero-place">${wedge()}Vale, Guernsey</p>${c.text('home.intro', { cls: 'hero-sub' })}
 <div class="btns"><a class="btn btn-blue" href="${c.to('fuel')}"><span>See our fuel</span>${arrow()}</a><a class="btn btn-ghost" href="${c.to('gear')}"><span>See the bike gear</span></a></div></div></section>
 
@@ -40,22 +40,19 @@ ${tile(c, { slug: 'gear', title: 'Bike gear', key: 'gear.intro', photo: 'stock/v
 ${tile(c, { slug: 'coal-and-groceries', title: 'Coal and groceries', key: 'shop.intro', photo: 'shop/veg-board', alt: 'Local veg stand and blackboard outside Trev’s', cls: 'tile-small' })}
 ${tile(c, { slug: 'special-orders', title: 'Special orders', key: 'orders.intro', photo: 'stock/ducati', alt: 'Red sports bike parked at night with its lights on', cls: 'tile-small' })}</div></div></section>
 
-<section class="fuelband">${c.img('stock/filling', 'A hand filling up a dark car at the pump', { sizes: '100vw', cls: 'fuelband-photo', tall: true })}<div class="wrap fuelband-in"><div class="fuelband-text"><h2 data-rise>Attended fuel, seven days a week</h2>${c.text('home.fuel')}
+<section class="fuelband">${c.img('stock/filling', 'A hand filling up a dark car at the pump', { sizes: '100vw', cls: 'fuelband-photo', tall: true })}<div class="wrap fuelband-in"><div class="fuelband-text"><span class="rubis">${logo(c, 'rubis', 'Rubis')}</span><h2 data-rise>Attended fuel, seven days a week</h2>${c.text('home.fuel')}
 <div class="btns"><a class="btn btn-blue" href="${c.to('fuel')}"><span>More about our fuel</span>${arrow()}</a></div></div>${c.slot('fuels', { tag: 'ul', cls: 'board', attrs: 'data-fill' })}</div></section>
 
 <section class="sec brands"><div class="wrap half"><div class="half-photo" data-wipe>${c.img('shop/jackets', 'Motorcycle jackets, helmets and gloves inside Trev’s shop', { sizes: '(min-width: 1024px) 44vw, 100vw' })}</div>
 <div class="half-text"><h2 data-rise>Motorcycle gear</h2>${c.text('home.gear')}${c.go('gear', 'See the bike gear')}</div></div>
 <div class="wrap"><ul class="logos" aria-label="Brands we stock">${BRANDS.map(([f, n]) => `<li>${logo(c, f, n)}</li>`).join('')}</ul></div></section>
 
-${band(c, { photo: 'stock/stove', alt: 'Log burner alight in a stone fireplace with logs stacked beside it', cls: 'band-stove' }, `<h2 data-rise>Coal, logs and groceries</h2>${c.text('home.shop')}<div class="btns"><a class="btn btn-white" href="${c.to('coal-and-groceries')}"><span>Coal and groceries</span>${arrow()}</a></div>`)}
+${band(c, { photo: 'stock/coal', alt: 'Glowing coal, close up', cls: 'band-coal' }, `<h2 data-rise>Coal, logs and groceries</h2>${c.text('home.shop')}<div class="btns"><a class="btn btn-white" href="${c.to('coal-and-groceries')}"><span>Coal and groceries</span>${arrow()}</a></div>`)}
 
 <section class="sec"><div class="wrap half half-flip"><div class="half-photo" data-wipe>${c.img('shop/simpson-boxes', 'Simpson helmet boxes stacked to the ceiling in the shop', { sizes: '(min-width: 1024px) 44vw, 100vw' })}</div>
 <div class="half-text"><h2 data-rise>Special orders</h2>${c.text('home.orders')}${c.slot('suppliers', { tag: 'ul', cls: 'suppliers' })}${c.go('special-orders', 'Order something')}</div></div></section>
 
 ${reviews(c)}
-
-<section class="sec"><div class="wrap half"><div class="about-photos"><div class="half-photo" data-wipe="left">${c.img('shop/trev-waving', 'Trev waving from the window of a pale blue classic car on the forecourt', { sizes: '(min-width: 1024px) 44vw, 100vw' })}</div><figure class="album">${c.img('shop/album', 'Old colour photo of a young man in a red jacket on a BMW motorcycle', { sizes: '240px' })}</figure></div>
-<div class="half-text"><h2 data-rise>Open since 1980</h2>${c.text('home.about')}${c.go('about', 'About Trev’s')}</div></div></section>
 ${visit(c)}`;
 
 // ---- bike gear -------------------------------------------------------------------------------------
@@ -71,12 +68,11 @@ const fuel = (c) => `${hero(c, { photo: 'stock/nozzle', alt: 'Gloved hands holdi
 <section class="sec"><div class="wrap half half-fuel"><div class="half-photo" data-wipe>${c.img('shop/morini', 'Red Moto Morini parked by the Rubis pumps at Trev’s', { sizes: '(min-width: 1024px) 44vw, 100vw' })}</div>
 <div><h2 data-rise>Fuel we sell</h2>${c.slot('fuels', { tag: 'ul', cls: 'fuels' })}</div></div></section>
 
-<section class="sec paper"><div class="wrap pay-grid"><div class="pay"><span class="rubis">${logo(c, 'rubis', 'Rubis')}</span><div><h2 data-rise>Ways to pay</h2>${c.text('fuel.payment')}</div></div><div class="cans"><div><h3>Fuel cans</h3>${c.text('fuel.cans')}</div>${c.slot('product', { cls: 'cans-card', slug: 'fuel-cans' })}</div></div></section>
 ${visit(c)}
 ${band(c, { photo: 'stock/visor', alt: 'Rider in a black helmet with an amber visor', cls: 'band-visor' }, `<h2 data-rise>Also in the shop</h2><p>Motorcycle helmets and clothing, coal, logs, newspapers and groceries.</p><div class="btns"><a class="btn btn-white" href="${c.to('gear')}"><span>Bike gear</span>${arrow()}</a><a class="btn btn-ghost" href="${c.to('coal-and-groceries')}"><span>Coal and groceries</span></a></div>`)}`;
 
 // ---- coal and groceries ----------------------------------------------------------------------------
-const shop = (c) => `${hero(c, { photo: 'stock/stove', alt: 'Log burner alight in a stone fireplace with logs stacked beside it', title: ['Coal and groceries'], key: 'shop.intro', cls: 'at-stove' })}
+const shop = (c) => `${hero(c, { photo: 'stock/coal', alt: 'Glowing coal, close up', title: ['Coal and groceries'], key: 'shop.intro', cls: 'at-coal' })}
 <section class="sec"><div class="wrap"><div class="sec-intro"><h2 data-rise>Coal, logs and kindling</h2>${c.text('shop.fire')}</div>${c.slot('items', { tag: 'ul', cls: 'goods goods-four', group: 'fire' })}</div></section>
 <section class="sec paper"><div class="wrap half"><div class="jim-photos"><div data-wipe>${c.img('shop/veg-stand', 'Watermelons, marrows, squash and bagged veg on the stand outside the shop', { sizes: '(min-width: 1024px) 26vw, 55vw' })}</div><div data-wipe>${c.img('shop/veg-winter', 'Carrots, parsnips, leeks and squash on the stand', { sizes: '(min-width: 1024px) 20vw, 40vw' })}</div></div>
 <div class="half-text"><h2 data-rise>Farmer Jim’s fruit and veg</h2>${c.text('shop.veg')}</div></div></section>
@@ -90,9 +86,11 @@ const orders = (c) => `${hero(c, { photo: 'stock/ducati', alt: 'Red sports bike 
 <div class="order-side"><div class="half-photo" data-wipe>${c.img('shop/pallet', 'A wrapped pallet of stock that has just arrived on the forecourt', { sizes: '(min-width: 1024px) 34vw, 100vw' })}</div><h3>Spare parts</h3>${c.text('orders.parts')}${c.go('gear', 'See the bike gear')}</div></div></section>`;
 
 // ---- about -----------------------------------------------------------------------------------------
+const pageLinks = (c) => `<ul class="page-links">${[['fuel', 'Fuel'], ['gear', 'Bike gear'], ['coal-and-groceries', 'Coal and groceries'], ['special-orders', 'Special orders'], ['contact', 'Hours and contact']].map(([slug, name]) => `<li><a href="${c.to(slug)}"><span>${name}</span>${arrow()}</a></li>`).join('')}</ul>`;
 const about = (c) => `${hero(c, { photo: 'shop/trev-waving', alt: 'Trev waving from the window of a pale blue classic car on the forecourt', title: ['About Trev’s'], key: 'about.intro', cls: 'at-trev' })}
-<section class="sec"><div class="wrap half half-flip"><div class="about-photos"><div class="half-photo" data-wipe>${c.img('shop/trev-and-dog', 'Trev at the shop door with a dog lying on the floor in front of him', { sizes: '(min-width: 1024px) 40vw, 100vw' })}</div><figure class="album">${c.img('shop/album', 'Old colour photo of a young man in a red jacket on a BMW motorcycle', { sizes: '320px' })}${c.text('about.album', { tag: 'figcaption' })}</figure></div>
-<div class="half-text"><h2 data-rise>Open since December 1980</h2>${c.slot('story', { cls: 'prose' })}${c.go('gear', 'See the bike gear')}</div></div></section>
+<section class="sec"><div class="wrap half half-flip"><div class="about-photos"><div class="half-photo" data-wipe>${c.img('shop/trev-and-dog', 'Trev at the shop door with a dog lying on the floor in front of him', { sizes: '(min-width: 1024px) 40vw, 100vw' })}</div></div>
+<div class="half-text"><h2 data-rise>Open since December 1980</h2>${pageLinks(c)}</div></div></section>
+<section class="sec paper"><div class="wrap about-faqs"><h2 data-rise>Common questions</h2>${c.slot('faqs', { cls: 'faqs' })}</div></section>
 ${reviews(c)}${visit(c)}`;
 
 // ---- contact ---------------------------------------------------------------------------------------
@@ -101,10 +99,10 @@ const contact = (c) => `${hero(c, { photo: 'shop/doorway', alt: 'Trev standing i
 <div><h2 data-rise>Common questions</h2>${c.slot('faqs', { cls: 'faqs' })}<div class="half-photo contact-photo" data-wipe>${c.img('shop/veg-board', 'The Trev’s Motorcycles board and local veg stand outside the shop', { sizes: '(min-width: 1024px) 34vw, 100vw' })}</div></div></div></section>`;
 
 export const pages = [
-  { slug: '', nav: '', title: "Trev's | Fuel and motorcycle gear in the Vale, Guernsey", desc: "Attended petrol station and bike shop on Route du Passeur in the Vale, Guernsey. Rubis fuel, helmets, clothing, coal and local veg, open seven days.", hero: 'shop/forecourt', body: home },
+  { slug: '', nav: '', title: "Trev's | Fuel and motorcycle gear in the Vale, Guernsey", desc: "Attended petrol station and bike shop on Route du Passeur in the Vale, Guernsey. Rubis fuel, helmets, clothing, coal and local veg, open seven days.", hero: 'shop/front', body: home },
   { slug: 'fuel', nav: 'Fuel', title: "Attended petrol station in the Vale, Guernsey | Trev's", desc: "We fill up for you, seven days a week. Ethanol free petrol, low sulphur diesel, RD100 renewable diesel and marine gas oil at Trev's in the Vale, Guernsey.", hero: 'stock/nozzle', service: 'Attended fuel', body: fuel },
   { slug: 'gear', nav: 'Bike gear', title: "Motorcycle helmets and clothing in Guernsey | Trev's", desc: "HJC, Simpson, Roof and Airoh helmets, Alpinestars and Oxford clothing, boots, gloves, covers and cleaners at Trev's in the Vale, Guernsey.", hero: 'stock/visor', body: gear },
-  { slug: 'coal-and-groceries', nav: 'Coal and groceries', title: "Coal, logs and local veg in the Vale, Guernsey | Trev's", desc: "Coal, logs and kindling, Farmer Jim's Guernsey veg, local milk and eggs, newspapers and everyday bits at Trev's in the Vale, open seven days a week.", hero: 'stock/stove', body: shop },
+  { slug: 'coal-and-groceries', nav: 'Coal and groceries', title: "Coal, logs and local veg in the Vale, Guernsey | Trev's", desc: "Coal, logs and kindling, Farmer Jim's Guernsey veg, local milk and eggs, newspapers and everyday bits at Trev's in the Vale, open seven days a week.", hero: 'stock/coal', body: shop },
   { slug: 'special-orders', nav: 'Special orders', title: "Motorcycle gear and parts to order in Guernsey | Trev's", desc: "Can't find it on the shelf? Trev's can order motorcycle clothing, parts and tools from Oxford Products, Bike-It and Hoco Parts for you to collect in the Vale.", hero: 'stock/ducati', service: 'Special orders', body: orders },
   { slug: 'about', nav: 'About', title: "About Trev's | Guernsey bike shop open since 1980", desc: "Trev's opened in December 1980 and is still run by the people who started it. A bike shop, petrol station and corner shop in the Vale, Guernsey.", hero: 'shop/trev-waving', body: about },
   { slug: 'contact', nav: 'Contact', title: "Opening hours and directions | Trev's, Vale, Guernsey", desc: "Opening hours, map and directions for Trev's on Route du Passeur in the Vale, Guernsey. Ring 01481 246463 or send us a message.", hero: 'shop/doorway', body: contact },

@@ -2,13 +2,7 @@
  "about": {
   "_id": "aboutPage",
   "_type": "aboutPage",
-  "album": "From the photo album",
-  "intro": "Motorcycle shop, petrol station and corner shop in the Vale.",
-  "story": [
-   "Trev's opened in December 1980. As far as we know, it's the oldest bike shop in Guernsey still run by the people who started it.",
-   "Trev and Wendy run it, and one of them will usually be the person serving you. We sell motorcycle gear, Rubis fuel, coal, logs, newspapers and groceries.",
-   "You don't have to ride a bike to come in. Anyone can fill up or have a look round the shop."
-  ]
+  "intro": "Motorcycle shop, petrol station and corner shop in the Vale."
  },
  "changes": [],
  "faqs": [
@@ -58,9 +52,7 @@
  "fuel": {
   "_id": "fuelPage",
   "_type": "fuelPage",
-  "cans": "We sell 5 and 10 litre fuel cans in the shop. They have a push to pour nozzle and a child-proof cap.",
-  "intro": "Rubis fuel, served at the pump seven days a week.",
-  "payment": "We take cash, most credit and debit cards, and Rubis loyalty cards. Sorry, we can't take American Express."
+  "intro": "Petrol, diesel and marine gas oil. We'll fill up for you."
  },
  "fuels": [
   {
@@ -102,7 +94,6 @@
  "home": {
   "_id": "homePage",
   "_type": "homePage",
-  "about": "Trev's opened in December 1980. As far as we know, it's the oldest bike shop in Guernsey still run by the people who started it.",
   "fuel": "Pull up and we'll fill up for you. If you're on a bike, you don't need to take your helmet off.",
   "gear": "We stock helmets, jackets, gloves, trousers and boots, and we specialise in larger sizes.",
   "intro": "Rubis petrol station and motorcycle shop on Route du Passeur. We're open seven days a week, and we'll put the fuel in for you.",

@@ -55,12 +55,12 @@ export const schemaTypes = [
     defineField({ name: 'hours', title: 'Normal opening hours', type: 'array', of: [defineArrayMember({ type: 'openingTimes' })] }), text('hoursNote', 'Line under the hours', 2),
     defineField({ name: 'phone', title: 'Phone', type: 'string' }), defineField({ name: 'email', title: 'Email', type: 'string' }), text('directions', 'How to find us'), text('parking', 'Parking', 3)], preview: { prepare: () => ({ title: 'Hours, notice and contact' }) } }),
   ...[
-    ['homePage', 'Home page', [text('intro', 'Line under the headline', 3), text('gear', 'Top to toe section'), text('fuel', 'Fuel section'), text('shop', 'Coal, food and papers section'), text('orders', 'Special orders section'), text('about', 'About section')]],
+    ['homePage', 'Home page', [text('intro', 'Line under the headline', 3), text('gear', 'Top to toe section'), text('fuel', 'Fuel section'), text('shop', 'Coal, food and papers section'), text('orders', 'Special orders section')]],
     ['gearPage', 'Bike gear page', [text('intro', 'Line under the heading', 3), text('sizes', 'Bigger sizes'), text('newRiders', 'New riders')]],
-    ['fuelPage', 'Fuel page', [text('intro', 'Line under the heading', 3), text('payment', 'Ways to pay'), text('cans', 'Fuel cans')]],
+    ['fuelPage', 'Fuel page', [text('intro', 'Line under the heading', 3)]],
     ['shopPage', 'Coal and groceries page', [text('intro', 'Line under the heading', 3), text('veg', 'Farmer Jim section'), text('fire', 'Coal and logs section')]],
     ['ordersPage', 'Special orders page', [text('intro', 'Line under the heading', 3), defineField({ name: 'suppliers', title: 'Who we order from', type: 'array', of: [defineArrayMember({ type: 'supplier' })] }), text('parts', 'Note about spare parts', 3)]],
-    ['aboutPage', 'About page', [text('intro', 'Line under the heading', 3), defineField({ name: 'story', title: 'The story', type: 'array', description: 'One box per paragraph.', of: [defineArrayMember({ type: 'text', rows: 4 })] }), defineField({ name: 'album', title: 'Caption for the old photo', type: 'string' })]],
+    ['aboutPage', 'About page', [text('intro', 'Line under the heading', 3)]],
   ].map(([name, title, fields]) => defineType({ name, title, type: 'document', fields, preview: { prepare: () => ({ title }) } })),
   defineType({ name: 'supplier', title: 'Supplier', type: 'object', fields: [defineField({ name: 'name', title: 'Name', type: 'string' }), defineField({ name: 'logo', title: 'Logo', type: 'image', description: 'A PNG with a clear background looks best.' }), text('text', 'What we can order from them', 3)] }),
 ];

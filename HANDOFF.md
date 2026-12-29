@@ -8,7 +8,6 @@ Products (photos, price, was price, freebies, sizes, sold out), coal and groceri
 ## Check with Trev
 - [ ] Opening hours. The site uses his December 2026 Facebook posts (Mon to Fri 8 to 1 and 2.30 to 4.30, Sat 9 to 3, Sun 10 to 12). His current website says something different.
 - [ ] Offer prices and stock. They were copied from his current website.
-- [ ] Who is on the BMW in the old photo on the About page.
 - [ ] Which email address the forms should go to, and that contact@trevs.co.uk is the one to show.
 - [ ] "Oldest bike shop in Guernsey still run by the people who started it" comes from his own post.
 - [ ] That he's happy for his and Wendy's names, and his photos, to be on the About page.

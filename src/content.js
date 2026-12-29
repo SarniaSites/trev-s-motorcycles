@@ -10,10 +10,10 @@ export const QUERY = `{
   "changes": *[_type == "hoursChange" && defined(date)] | order(date desc)[0...40]{_id, _type, date, closed, open, close, openAgain, closeAgain, note},
   "home": *[_id == "homePage"][0]{_id, _type, intro, gear, fuel, shop, orders, about},
   "gear": *[_id == "gearPage"][0]{_id, _type, intro, sizes, newRiders},
-  "fuel": *[_id == "fuelPage"][0]{_id, _type, intro, payment, cans},
+  "fuel": *[_id == "fuelPage"][0]{_id, _type, intro},
   "shop": *[_id == "shopPage"][0]{_id, _type, intro, veg, fire},
   "orders": *[_id == "ordersPage"][0]{_id, _type, intro, suppliers[]{_key, name, text, "logo": logo.asset->url}, parts},
-  "about": *[_id == "aboutPage"][0]{_id, _type, intro, story, album},
+  "about": *[_id == "aboutPage"][0]{_id, _type, intro},
   "products": *[_type == "product" && defined(slug.current) && defined(title)] | order(coalesce(order, 999) asc, title asc){_id, _type, title, "slug": slug.current, category, price, wasPrice, offer, summary, sizes, status, featured, "photos": photos[defined(asset)]${PHOTO}},
   "items": *[_type == "shopItem" && defined(title)] | order(coalesce(order, 999) asc, title asc){_id, _type, title, group, text, price, "photo": photo${PHOTO}},
   "fuels": *[_type == "fuel" && defined(title)] | order(coalesce(order, 999) asc){_id, _type, title, price, text},
@@ -93,8 +93,7 @@ ${ph.length > 1 ? `<div class="sheet-thumbs">${ph.map((x, i) => `<button type="b
 ${p.summary ? `<p class="sheet-summary">${esc(p.summary)}</p>` : ''}
 ${p.sizes?.length ? `<p class="sheet-sizes"><b>${p.category === 'garage' ? 'Comes in' : 'Sizes in stock'}</b> ${p.sizes.map((s) => `<span>${esc(s)}</span>`).join('')}</p>` : ''}
 <p class="sheet-stock" data-status="${esc(p.status || 'in')}">${tick}${label}</p>
-<div class="sheet-actions"><a class="btn btn-blue" href="${r}contact/?about=${encodeURIComponent(p.title)}#message"><span>Ask about this</span></a><a class="btn btn-line" href="tel:${esc(String(phone).replace(/\s/g, ''))}"><span>Ring ${esc(phone)}</span></a></div>
-<button type="button" class="sheet-share" data-share>Copy a link to this</button></div>`;
+<div class="sheet-actions"><a class="btn btn-blue" href="${r}contact/?about=${encodeURIComponent(p.title)}#message"><span>Ask about this</span></a><a class="btn btn-line" href="tel:${esc(String(phone).replace(/\s/g, ''))}"><span>Ring ${esc(phone)}</span></a></div></div>`;
 }
 
 // ---- the pieces of the page Sanity fills in ------------------------------------------------------
@@ -125,7 +124,6 @@ export const SLOTS = {
   // one product's photo and price, picked by its web address
   product: (c, o) => { const p = c.products.find((x) => x.slug === o.slug); return p ? productCard(p, { r: o.r }) : ''; },
   suppliers: (c) => (c.orders?.suppliers || []).map((s) => `<li${edit(c.orders, `suppliers[_key=="${s._key}"]`)}><h3>${s.logo ? `<img src="${esc(s.logo)}?w=600&auto=format&fit=max" alt="${esc(s.name)}" width="300" height="60" loading="lazy" decoding="async">` : esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join(''),
-  story: (c) => (c.about?.story || []).map((t) => `<p>${esc(t)}</p>`).join(''),
   faqs: (c) => c.faqs.map((q) => `<details class="faq"><summary>${esc(q.question)}${plus}</summary><p>${esc(q.answer)}</p></details>`).join(''),
   reviews: (c, o) => {
     if (!c.reviews.length) return '';

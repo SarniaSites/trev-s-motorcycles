@@ -29,7 +29,7 @@ export default defineConfig({
       mainDocuments: PAGES.map(([type, , path]) => ({ route: `${site}${path}`, filter: `_id == "${type}"` })),
       locations: {
         product: { select: { title: 'title', slug: 'slug.current', featured: 'featured' }, resolve: (d) => at([d?.title || 'Item', `gear/?item=${d?.slug || ''}`], ['Bike gear page', 'gear/'], ...(d?.featured ? [['Home page', '']] : [])) },
-        shopItem: at(['Coal and groceries page', 'coal-and-groceries/']), fuel: at(['Fuel page', 'fuel/'], ['Home page', '']), hoursChange: at(['Contact page', 'contact/'], ['Home page', '']), review: at(['Home page', ''], ['About page', 'about/']), faq: at(['Contact page', 'contact/']), siteSettings: at(['Contact page', 'contact/'], ['Home page', '']),
+        shopItem: at(['Coal and groceries page', 'coal-and-groceries/']), fuel: at(['Fuel page', 'fuel/'], ['Home page', '']), hoursChange: at(['Contact page', 'contact/'], ['Home page', '']), review: at(['Home page', ''], ['About page', 'about/']), faq: at(['About page', 'about/'], ['Contact page', 'contact/']), siteSettings: at(['Contact page', 'contact/'], ['Home page', '']),
         ...Object.fromEntries(PAGES.map(([type, title, path]) => [type, at([title, path])])),
       } } }),
   ],

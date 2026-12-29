@@ -1,0 +1,1 @@
+import{r}from"./s-BLXQ4ufn.js";import{CC as t,Uy as n}from"./s-C5D4oHDb.js";var e=r(t(),1);function i(){let r=e.use(n);if(r===void 0)throw Error(`useSearchState must be used within an SearchProvider`);return r}export{i as t};
