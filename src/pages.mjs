@@ -16,7 +16,7 @@ ${field('message', bike ? 'What are you after?' : 'Message', `<textarea id="mess
 const visit = (c) => `<section class="visit sec" id="visit"><div class="wrap visit-grid"><div><h2 data-rise>Find us and opening hours</h2>
 ${c.slot('hours', { tag: 'dl', cls: 'hours' })}${c.slot('changes')}${c.text('settings.hoursNote', { cls: 'note' })}
 <h3>Getting here</h3>${c.text('settings.directions')}${c.text('settings.parking')}
-<div class="btns"><a class="btn btn-blue" href="${c.S.maps}" target="_blank" rel="noopener"><span>Get directions</span></a><a class="btn btn-line" href="tel:${c.S.tel}"><span>Ring ${c.S.telShow}</span></a></div></div>
+<div class="btns"><a class="btn btn-blue" href="${c.S.maps}" target="_blank" rel="noopener"><span>Get directions</span></a><a class="btn btn-line" href="tel:${c.S.tel}"><span>Ring ${c.S.telShow}</span></a>${c.page.slug === 'contact' ? '' : c.go('contact', 'Send a message')}</div></div>
 <div class="map" data-map="${c.S.mapEmbed}" data-map-title="Map showing Trev's on Route du Passeur, Vale, Guernsey"></div></div></section>`;
 
 // ---- home ------------------------------------------------------------------------------------------
@@ -88,7 +88,7 @@ const about = (c) => `${hero(c, { photo: 'shop/trev-waving', alt: 'Trev waving f
 const contact = (c) => `<section class="hero hero-inner hero-right">${c.img('shop/shopfront', 'The front of Trev’s, with the blue sign, flowers and veg by the door', { sizes: '100vw', cls: 'hero-photo settle focus-sign', eager: true })}<div class="hero-shade"></div>
 <div class="wrap hero-text"><h1 data-lines>${c.lines('Hours and', 'contact')}</h1>${c.slot('today', { tag: 'p', cls: 'hero-sub hero-today' })}</div><span class="kerb"></span></section>${visit(c)}
 <section class="sec mist" id="message"><div class="wrap contact-grid"><div class="form-card"><h2>Send us a message</h2><p>We’re often out on the pumps, so ringing <a href="tel:${c.S.tel}">${c.S.telShow}</a> is quickest. You can also email <a href="mailto:${c.S.email}">${c.S.email}</a>.</p>${form(c, { subject: 'New enquiry (Trev’s website draft)', options: ['Bike gear', 'Special order', 'Fuel', 'Coal, logs or groceries', 'Something else'] })}</div>
-<div><h2 data-rise>Common questions</h2>${c.slot('faqs', { cls: 'faqs' })}</div></div></section>`;
+<div><h2 data-rise>Common questions</h2>${c.slot('faqs', { cls: 'faqs' })}<div class="contact-photo cut-right">${c.img('shop/veg-board', 'The Trev’s Motorcycles board and local veg stand outside the shop', { sizes: '(min-width: 1024px) 34vw, 100vw' })}</div></div></div></section>`;
 
 export const pages = [
   { slug: '', nav: '', title: "Trev's | Motorcycle gear and fuel in the Vale, Guernsey", desc: "Bike shop and attended petrol station on Route du Passeur in the Vale, Guernsey. Helmets, clothing, Rubis fuel, coal and local veg, open seven days.", hero: 'shop/jackets', body: home },
