@@ -244,3 +244,6 @@ main p a:not(.btn, .go) { font-weight: 560; text-decoration: underline; text-dec
 /* phone: two buttons that stay at the bottom */
 .actionbar { position: fixed; inset: auto 0 0; z-index: 50; display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-top: 1px solid var(--line); font-weight: 600; transform: translateY(105%); visibility: hidden; transition: transform .4s var(--ease), visibility 0s .4s; padding-bottom: env(safe-area-inset-bottom); } .actionbar.is-shown { transform: none; visibility: visible; transition: transform .4s var(--ease); } .actionbar a { display: grid; place-items: center; min-height: 56px; } .ab-call { background: var(--amber); }
 @media (min-width: 1024px) { .actionbar { display: none; } }
+
+/* smaller laptops and tablets: push the rider clear of the headline */
+@media (min-width: 768px) and (max-width: 1365px) { .hero-home .hero-photo { width: 158%; } }
