@@ -87,9 +87,9 @@ main p a:not(.btn, .go) { font-weight: 560; text-decoration: underline; text-dec
 .band { min-height: 78svh; } .band-text { padding-block: 5rem 3rem; } .band-text > p, .fuelband-text > p:not(.label) { margin-top: 1rem; max-width: 32rem; font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); line-height: 1.5; color: rgba(255, 255, 255, .9); }
 @media (min-width: 768px) {
   .hero::after, .band::after { background: linear-gradient(180deg, rgba(10, 10, 12, .55), rgba(10, 10, 12, 0) 22%), linear-gradient(90deg, rgba(10, 10, 12, .84), rgba(10, 10, 12, .56) 38%, rgba(10, 10, 12, 0) 68%), linear-gradient(0deg, rgba(10, 10, 12, .5), rgba(10, 10, 12, 0) 42%); }
-  .hero-home .btns { display: flex; } .hero-home .btn { padding-inline: 1.4rem; } .hero-home .hero-text { padding-bottom: clamp(2.5rem, 7svh, 4.5rem); }
-  .hero-home .hero-photo { object-position: 50% 0; }
-  .hero-home::after { background: linear-gradient(180deg, rgba(10, 10, 12, .45), rgba(10, 10, 12, 0) 17%), linear-gradient(0deg, rgba(10, 10, 12, .97) 8%, rgba(10, 10, 12, .86) 38%, rgba(10, 10, 12, .5) 55%, rgba(10, 10, 12, 0) 66%); }
+  .hero-home .btns { display: flex; } .hero-home .btn { padding-inline: 1.4rem; } .hero-home .hero-text { padding-top: var(--header-h); padding-bottom: 0; }
+  .hero-home { align-items: center; } .hero-home .hero-photo { object-position: 62% 50%; }
+  .hero-home::after { background: linear-gradient(180deg, rgba(10, 10, 12, .5), rgba(10, 10, 12, 0) 20%), linear-gradient(90deg, rgba(10, 10, 12, .82), rgba(10, 10, 12, .6) 36%, rgba(10, 10, 12, 0) 66%), linear-gradient(0deg, rgba(10, 10, 12, .45), rgba(10, 10, 12, 0) 30%); }
   .hero-text { padding-bottom: 4.25rem; } .hero-inner { min-height: min(62svh, 40rem); } .hero-tall { min-height: min(78svh, 52rem); }
   .band { min-height: min(86svh, 50rem); align-items: center; } .band-text { padding-block: 6rem; }
   .at-nozzle .hero-photo { object-position: 50% 40%; } .at-visor .hero-photo, .at-stove .hero-photo, .at-ducati .hero-photo { right: auto; width: 126%; max-width: none; } .at-stove .hero-photo { width: 142%; }
@@ -236,8 +236,8 @@ main p a:not(.btn, .go) { font-weight: 560; text-decoration: underline; text-dec
 .contact-photo { margin-top: 2.5rem; } .contact-photo img { aspect-ratio: 3 / 2; object-position: 20% 40%; }
 
 .suppliers li { min-width: 0; } .suppliers h3 img { max-width: min(13rem, 100%); }
-/* home photo: the sign sits just under the menu at every width, so the headline never lands on it */
-@media (min-width: 768px) and (min-aspect-ratio: 5/4) { .hero-home .hero-photo { object-position: 50% min(0px, max(100svh - 75.4vw, clamp(6rem, 16svh, 10rem) - 21.1vw)); } }
-@media (min-width: 1024px) and (max-height: 780px) { .hero-home h1 { font-size: clamp(3rem, 9.5svh, 4.6rem); } .hero-home .hero-sub { margin-top: .75rem; font-size: 1.0625rem; } .hero-home .hero-text { padding-bottom: 2.25rem; } }
-@media (min-width: 768px) and (max-aspect-ratio: 5/4) { .hero-home .hero-photo { object-position: 22% 0; } }
+@media (min-width: 1024px) and (max-height: 780px) { .hero-home .hero-sub { margin-top: .75rem; font-size: 1.0625rem; } }
 @media (max-width: 767px) { .at-door .hero-photo { object-position: 50% 0; } }
+/* tall narrow windows (tablets): words at the bottom, shop above them */
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) { .hero-home { align-items: flex-end; } .hero-home .hero-text { padding-bottom: 3.5rem; } .hero-home .hero-photo { height: 72%; object-position: 88% 50%; } .hero-home::after { background: linear-gradient(180deg, rgba(10, 10, 12, .5), rgba(10, 10, 12, 0) 18%), linear-gradient(0deg, var(--ink) 28.5%, rgba(12, 12, 14, .7) 42%, rgba(12, 12, 14, 0) 58%); } }
+@media (min-width: 768px) { .hero-home h1 { font-size: clamp(2.9rem, 5.2vw, 4.8rem); } }
