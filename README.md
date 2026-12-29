@@ -40,7 +40,6 @@ Stock, from Unsplash (free licence), all in `images/stock/`. Swap these if Trev 
 
 | File | Where |
 |---|---|
-| `ride` | Home hero, contact page band, share image |
 | `nozzle` | Fuel page hero, home tile |
 | `filling` | Home fuel section, coal page band |
 | `visor` | Bike gear hero, home tile, fuel page band |
@@ -50,4 +49,4 @@ Stock, from Unsplash (free licence), all in `images/stock/`. Swap these if Trev 
 
 Logos in `images/logos/` came from Trev's current website. The supplier logos are in Sanity, so he can change them.
 
-Everything in `images/shop/` is Trev's own, from his Facebook page or his current website.
+Everything in `images/shop/` is Trev's own, from his Facebook page or his current website. The home hero is `front`: to swap it, replace `front.webp`, `front-sm.webp` (900px wide) and `front-tall.webp` (portrait, for phones). The Contact hero is `doorway`.

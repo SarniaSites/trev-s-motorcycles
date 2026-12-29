@@ -74,7 +74,7 @@ main p a:not(.btn, .go) { font-weight: 560; text-decoration: underline; text-dec
 .hero-photo, .band-photo, .fuelband-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .hero::after, .band::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 10, 12, .55), rgba(10, 10, 12, 0) 20%), linear-gradient(0deg, rgba(10, 10, 12, .92) 4%, rgba(10, 10, 12, .74) 34%, rgba(10, 10, 12, 0) 72%); }
 /* on a phone the photo sits in the top part and melts into the black, so the words never cover the bike */
-@media (max-width: 767px) { .hero-photo { height: 74%; object-position: 50% 40%; } .hero::after { background: linear-gradient(180deg, rgba(10, 10, 12, .5), rgba(10, 10, 12, 0) 20%), linear-gradient(0deg, var(--ink) 27%, rgba(12, 12, 14, .55) 42%, rgba(12, 12, 14, 0) 62%); } .hero-home .hero-photo { height: 72%; } .hero-home::after { background: linear-gradient(180deg, rgba(10, 10, 12, .5), rgba(10, 10, 12, 0) 20%), linear-gradient(0deg, var(--ink) 28.5%, rgba(12, 12, 14, .5) 42%, rgba(12, 12, 14, 0) 56%); } }
+@media (max-width: 767px) { .hero-photo { height: 74%; object-position: 50% 40%; } .hero::after { background: linear-gradient(180deg, rgba(10, 10, 12, .5), rgba(10, 10, 12, 0) 20%), linear-gradient(0deg, var(--ink) 27%, rgba(12, 12, 14, .55) 42%, rgba(12, 12, 14, 0) 62%); } .hero-home .hero-photo { height: 72%; object-position: 50% 0; } .hero-home::after { background: linear-gradient(180deg, rgba(10, 10, 12, .45), rgba(10, 10, 12, 0) 16%), linear-gradient(0deg, var(--ink) 28.5%, rgba(12, 12, 14, .88) 40%, rgba(12, 12, 14, .62) 54%, rgba(12, 12, 14, 0) 72%); } }
 /* the same entrance on every page: the photo fades up out of black once it has loaded, then the words follow in order */
 .js .hero-photo { opacity: 0; } .js .hero-photo.on { animation: hero-photo 1.5s var(--ease) both; } @keyframes hero-photo { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
 .js .hero .ln > span { animation: hero-line .95s var(--ease) both; animation-delay: calc(.12s + var(--i, 0) * .1s); } @keyframes hero-line { from { transform: translateY(112%); } to { transform: none; } }
@@ -87,12 +87,13 @@ main p a:not(.btn, .go) { font-weight: 560; text-decoration: underline; text-dec
 .band { min-height: 78svh; } .band-text { padding-block: 5rem 3rem; } .band-text > p, .fuelband-text > p:not(.label) { margin-top: 1rem; max-width: 32rem; font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); line-height: 1.5; color: rgba(255, 255, 255, .9); }
 @media (min-width: 768px) {
   .hero::after, .band::after { background: linear-gradient(180deg, rgba(10, 10, 12, .55), rgba(10, 10, 12, 0) 22%), linear-gradient(90deg, rgba(10, 10, 12, .84), rgba(10, 10, 12, .56) 38%, rgba(10, 10, 12, 0) 68%), linear-gradient(0deg, rgba(10, 10, 12, .5), rgba(10, 10, 12, 0) 42%); }
-  .hero-home .btns { display: flex; } .hero-home .btn { padding-inline: 1.4rem; } .hero-home { align-items: center; } .hero-home .hero-text { padding-top: var(--header-h); padding-bottom: 0; }
-  .hero-home .hero-photo { left: 0; right: auto; width: 140%; max-width: none; object-position: 50% 46%; }
+  .hero-home .btns { display: flex; } .hero-home .btn { padding-inline: 1.4rem; } .hero-home .hero-text { padding-bottom: clamp(2.5rem, 7svh, 4.5rem); }
+  .hero-home .hero-photo { object-position: 50% 0; }
+  .hero-home::after { background: linear-gradient(180deg, rgba(10, 10, 12, .45), rgba(10, 10, 12, 0) 17%), linear-gradient(0deg, rgba(10, 10, 12, .97) 8%, rgba(10, 10, 12, .86) 38%, rgba(10, 10, 12, .5) 55%, rgba(10, 10, 12, 0) 66%); }
   .hero-text { padding-bottom: 4.25rem; } .hero-inner { min-height: min(62svh, 40rem); } .hero-tall { min-height: min(78svh, 52rem); }
   .band { min-height: min(86svh, 50rem); align-items: center; } .band-text { padding-block: 6rem; }
   .at-nozzle .hero-photo { object-position: 50% 40%; } .at-visor .hero-photo, .at-stove .hero-photo, .at-ducati .hero-photo { right: auto; width: 126%; max-width: none; } .at-stove .hero-photo { width: 142%; }
-  .at-trev::after, .at-sign::after { background: linear-gradient(180deg, rgba(10, 10, 12, .55), rgba(10, 10, 12, 0) 24%), linear-gradient(0deg, rgba(10, 10, 12, .9), rgba(10, 10, 12, .6) 34%, rgba(10, 10, 12, 0) 66%); } .at-visor .hero-photo { object-position: 50% 32%; } .at-ducati .hero-photo { object-position: 50% 58%; } .at-stove .hero-photo { object-position: 50% 52%; } .at-trev .hero-photo { object-position: 50% 30%; } .at-sign .hero-photo { object-position: 50% 28%; }
+  .at-trev::after, .at-door::after { background: linear-gradient(180deg, rgba(10, 10, 12, .55), rgba(10, 10, 12, 0) 24%), linear-gradient(0deg, rgba(10, 10, 12, .9), rgba(10, 10, 12, .6) 34%, rgba(10, 10, 12, 0) 66%); } .at-visor .hero-photo { object-position: 50% 32%; } .at-ducati .hero-photo { object-position: 50% 58%; } .at-stove .hero-photo { object-position: 50% 52%; } .at-trev .hero-photo { object-position: 50% 30%; } .at-door .hero-photo { object-position: 50% 6%; }
   .band-photo { right: auto; width: 128%; max-width: none; } .band-visor .band-photo { object-position: 50% 30%; } .band-garage .band-photo { width: 116%; object-position: 50% 60%; } .band-filling .band-photo { width: 118%; }
   .band::after { background: linear-gradient(180deg, rgba(10, 10, 12, .3), rgba(10, 10, 12, 0) 22%), linear-gradient(90deg, rgba(10, 10, 12, .92), rgba(10, 10, 12, .7) 36%, rgba(10, 10, 12, 0) 66%), linear-gradient(0deg, rgba(10, 10, 12, .4), rgba(10, 10, 12, 0) 40%); }
 }
@@ -230,6 +231,13 @@ main p a:not(.btn, .go) { font-weight: 560; text-decoration: underline; text-dec
 @media (min-width: 1024px) { .actionbar { display: none; } }
 
 /* smaller laptops and tablets: push the rider clear of the headline */
-@media (min-width: 768px) and (max-width: 1365px) { .hero-home .hero-photo { width: 158%; } }
+
 
 .contact-photo { margin-top: 2.5rem; } .contact-photo img { aspect-ratio: 3 / 2; object-position: 20% 40%; }
+
+.suppliers li { min-width: 0; } .suppliers h3 img { max-width: min(13rem, 100%); }
+/* home photo: the sign sits just under the menu at every width, so the headline never lands on it */
+@media (min-width: 768px) and (min-aspect-ratio: 5/4) { .hero-home .hero-photo { object-position: 50% min(0px, calc(clamp(6rem, 16svh, 10rem) - 21.1vw)); } }
+@media (min-width: 1024px) and (max-height: 780px) { .hero-home h1 { font-size: clamp(3rem, 9.5svh, 4.6rem); } .hero-home .hero-sub { margin-top: .75rem; font-size: 1.0625rem; } .hero-home .hero-text { padding-bottom: 2.25rem; } }
+@media (min-width: 768px) and (max-aspect-ratio: 5/4) { .hero-home .hero-photo { object-position: 22% 0; } }
+@media (max-width: 767px) { .at-door .hero-photo { object-position: 50% 0; } }

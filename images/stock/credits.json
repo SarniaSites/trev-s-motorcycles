@@ -1,9 +1,4 @@
 {
- "ride": {
-  "source": "https://images.unsplash.com/photo-1617046916956-a53097f577dd",
-  "licence": "Unsplash",
-  "stock": true
- },
  "nozzle": {
   "source": "https://images.unsplash.com/photo-1695018853443-f14293eac293",
   "licence": "Unsplash",
