@@ -20,4 +20,4 @@ Products (photos, price, was price, freebies, sizes, sold out), coal and groceri
 - [ ] His old Sanity project (`xum790zr`) and live site haven't been touched. Keep them until he's happy.
 
 ## Left out on purpose
-Posts about anyone's health, old promotions, rows with other businesses, and the anniversary hoodie (no photo). His Facebook page has some negative reviews, so none are quoted from there without checking, and the page's rating isn't shown. Two reviews were shortened.
+Personal posts, old promotions and the anniversary hoodie (no photo of it yet). Two reviews were shortened.
