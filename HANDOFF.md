@@ -1,12 +1,13 @@
 # Handoff
 
 ## What Trev can change himself
+The products are the 18 on his current website plus its three offers. Nothing was added from Facebook.
+
 Products (photos, price, was price, freebies, sizes, sold out), coal and groceries, fuel and optional pump prices, opening hours, one-off days like bank holidays, a notice bar with an end date, reviews, questions, and the words on each page. The layout, headings and big photos stay fixed.
 
 ## Check with Trev
 - [ ] Opening hours. The site uses his December 2026 Facebook posts (Mon to Fri 8 to 1 and 2.30 to 4.30, Sat 9 to 3, Sun 10 to 12). His current website says something different.
 - [ ] Offer prices and stock. They were copied from his current website.
-- [ ] The "What are you filling?" picker on the fuel page: motorbikes, petrol cars and classics to unleaded, diesel cars and vans to either diesel, diesel boats, tractors and diggers to marine gas oil. The list is `DRIVES` in `src/content.js`.
 - [ ] Who is on the BMW in the old photo on the About page.
 - [ ] Which email address the forms should go to, and that contact@trevs.co.uk is the one to show.
 - [ ] "Oldest bike shop in Guernsey still run by the people who started it" comes from his own post.

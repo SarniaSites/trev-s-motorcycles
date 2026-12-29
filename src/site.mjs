@@ -32,17 +32,17 @@ const ctx = (p) => {
   const to = (slug) => (slug === '' ? r : `${r}${slug}/`);
   const img = (name, alt, { sizes = '(min-width: 768px) 50vw, 100vw', cls = '', eager = false, vt = '', tall = false } = {}) => {
     const [w, h] = size(`images/${name}.webp`), [sw] = size(`images/${name}-sm.webp`);
-    const tag = `<img src="${r}images/${name}.webp" srcset="${r}images/${name}-sm.webp ${sw}w, ${r}images/${name}.webp ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" class="${vt ? 'pic ' : ''}${cls}"${vt ? ` style="view-transition-name:pic-${vt}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    const tag = `<img src="${r}images/${name}.webp" srcset="${r}images/${name}-sm.webp ${sw}w, ${r}images/${name}.webp ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" class="${vt ? 'pic ' : ''}${cls}"${vt ? ` style="view-transition-name:pic-${vt}"` : ''} ${eager ? `fetchpriority="high"${cls.includes('hero-photo') ? ' onload="this.classList.add(\'on\')"' : ''}` : 'loading="lazy"'} decoding="async">`;
     // full-screen photos have a portrait crop, so a phone gets a sharp one that fills the height
     return tall && fs.existsSync(`images/${name}-tall.webp`) ? `<picture><source media="(max-width: 767px)" srcset="${r}images/${name}-tall.webp">${tag}</picture>` : tag;
   };
-  const lines = (...l) => l.map((t) => `<span class="ln"><span>${t}</span></span>`).join(' ');
+  const lines = (...l) => l.map((t, i) => `<span class="ln"><span style="--i:${i}">${t}</span></span>`).join(' ');
   /** a piece of the page that Sanity fills in */
   const slot = (key, { tag = 'div', cls = '', attrs = '', ...opts } = {}) => `<${tag} class="${cls}" data-slot="${key}"${Object.entries(opts).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')} ${attrs}>${SLOTS[key](C, { r, build: true, ...opts })}</${tag}>`;
   /** a line of text that Sanity fills in */
   const text = (key, { tag = 'p', cls = '', attrs = '' } = {}) => `<${tag}${cls ? ` class="${cls}"` : ''} data-t="${key}" ${attrs}>${esc(textAt(C, key))}</${tag}>`;
   const go = (slug, label, cls = '') => `<a class="go ${cls}" href="${to(slug)}">${label} ${arrow()}</a>`;
-  return { r, to, img, lines, slot, text, go, S, C, page: p };
+  return { r, to, size, img, lines, slot, text, go, S, C, page: p };
 };
 function size(f) {
   const b = fs.readFileSync(f), k = b.toString('latin1', 12, 16);
@@ -66,7 +66,7 @@ const header = (c) => `<header class="site-header" data-header>${c.slot('notice'
 <div class="wrap bar"><a class="logo" href="${c.to('')}" aria-label="Trev's, home">${logo}</a>
 <nav class="top-nav" aria-label="Main">${nav.map((q) => `<a href="${c.to(q.slug)}"${here(c.page, q)}>${q.nav}</a>`).join('')}</nav>
 <a class="head-icon head-fb" href="${S.facebook}" target="_blank" rel="noopener" aria-label="Trev's on Facebook">${ICON.fb}</a>
-<a class="btn btn-amber head-call" href="tel:${S.tel}"><span>${S.telShow}</span></a>
+<a class="btn btn-blue head-call" href="tel:${S.tel}"><span>${S.telShow}</span></a>
 <a class="head-icon head-phone" href="tel:${S.tel}" aria-label="Ring ${S.telShow}">${ICON.phone}</a>
 <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 10h22M3 18h22"/></svg><span class="sr">Menu</span></button></div></header>
 <div class="menu" id="menu" data-menu><div class="menu-top"><a class="logo" href="${c.to('')}" aria-label="Trev's, home">${logo}</a><button class="menu-btn" type="button" data-menu-close><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m6 6 16 16M22 6 6 22"/></svg><span class="sr">Close</span></button></div>
@@ -74,7 +74,7 @@ const header = (c) => `<header class="site-header" data-header>${c.slot('notice'
 <div class="menu-foot"><a href="tel:${S.tel}">${S.telShow}</a><a href="${S.facebook}" target="_blank" rel="noopener">Facebook</a></div></div>`;
 const footer = (c) => `${c.page.noindex ? '' : `<div class="actionbar" data-actionbar><a class="ab-call" href="tel:${S.tel}">Ring us</a><a class="ab-dir" href="${S.maps}" target="_blank" rel="noopener">Directions</a></div>`}
 <footer class="foot"><div class="wrap">
-${c.page.slug === 'contact' || c.page.noindex ? '' : `<div class="foot-cta"><svg class="foot-wedge" viewBox="-2 -2 104 104" aria-hidden="true" data-draw><path pathLength="1" d="${WEDGE}"/></svg><h2>Route du Passeur,<br>Vale</h2>${c.slot('today', { tag: 'p', cls: 'foot-today' })}<div class="btns"><a class="btn btn-amber" href="tel:${S.tel}"><span>Ring ${S.telShow}</span></a><a class="btn btn-ghost" href="${S.maps}" target="_blank" rel="noopener"><span>Get directions</span></a></div></div>`}
+${c.page.slug === 'contact' || c.page.noindex ? '' : `<div class="foot-cta"><svg class="foot-wedge" viewBox="-2 -2 104 104" aria-hidden="true" data-draw><path pathLength="1" d="${WEDGE}"/></svg><h2>Route du Passeur,<br>Vale</h2>${c.slot('today', { tag: 'p', cls: 'foot-today' })}<div class="btns"><a class="btn btn-blue" href="tel:${S.tel}"><span>Ring ${S.telShow}</span></a><a class="btn btn-ghost" href="${S.maps}" target="_blank" rel="noopener"><span>Get directions</span></a></div></div>`}
 <div class="foot-grid"><div><a class="logo" href="${c.to('')}" aria-label="Trev's, home">${logo}</a><p>Attended fuel, motorcycle gear and a corner shop in the Vale, Guernsey.</p></div>
 <nav aria-label="Footer"><h3>Pages</h3>${nav.map((q) => `<a href="${c.to(q.slug)}">${q.nav}</a>`).join('')}</nav>
 <div><h3>Opening hours</h3>${c.slot('hours', { tag: 'dl', cls: 'foot-hours' })}</div>

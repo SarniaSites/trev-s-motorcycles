@@ -10,9 +10,9 @@ export const QUERY = `{
   "changes": *[_type == "hoursChange" && defined(date)] | order(date desc)[0...40]{_id, _type, date, closed, open, close, openAgain, closeAgain, note},
   "home": *[_id == "homePage"][0]{_id, _type, intro, gear, fuel, shop, orders, about},
   "gear": *[_id == "gearPage"][0]{_id, _type, intro, sizes, newRiders},
-  "fuel": *[_id == "fuelPage"][0]{_id, _type, intro, service, payment, cans},
+  "fuel": *[_id == "fuelPage"][0]{_id, _type, intro, payment, cans},
   "shop": *[_id == "shopPage"][0]{_id, _type, intro, veg, fire},
-  "orders": *[_id == "ordersPage"][0]{_id, _type, intro, suppliers[]{_key, name, text}, parts},
+  "orders": *[_id == "ordersPage"][0]{_id, _type, intro, suppliers[]{_key, name, text, "logo": logo.asset->url}, parts},
   "about": *[_id == "aboutPage"][0]{_id, _type, intro, story, album},
   "products": *[_type == "product" && defined(slug.current) && defined(title)] | order(coalesce(order, 999) asc, title asc){_id, _type, title, "slug": slug.current, category, price, wasPrice, offer, summary, sizes, status, featured, "photos": photos[defined(asset)]${PHOTO}},
   "items": *[_type == "shopItem" && defined(title)] | order(coalesce(order, 999) asc, title asc){_id, _type, title, group, text, price, "photo": photo${PHOTO}},
@@ -22,10 +22,7 @@ export const QUERY = `{
 }`;
 export const liveUrl = () => `https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}?perspective=published&query=${encodeURIComponent(QUERY)}`;
 
-export const CATEGORIES = { helmets: 'Helmets', jackets: 'Jackets', gloves: 'Gloves', trousers: 'Trousers and jeans', boots: 'Boots', cleaning: 'Cleaning and lubes', covers: 'Bike covers', garage: 'Garage and tools' };
-// "What are you filling?" on the fuel page: [key, button, which fuels]
-export const DRIVES = [['bike', 'Motorbike', ['f-unleaded']], ['car', 'Petrol car', ['f-unleaded']], ['classic', 'Classic car', ['f-unleaded']], ['diesel', 'Diesel car or van', ['f-diesel', 'f-rd100']], ['boat', 'Diesel boat', ['f-marine']], ['plant', 'Tractor or digger', ['f-marine']]];
-export const TOP_TO_TOE = ['helmets', 'jackets', 'gloves', 'trousers', 'boots'];
+export const CATEGORIES = { helmets: 'Helmets', jackets: 'Clothing', gloves: 'Gloves', trousers: 'Trousers and jeans', boots: 'Boots', cleaning: 'Cleaning and lubes', covers: 'Bike covers', garage: 'Garage and tools' };
 
 // ---- helpers -----------------------------------------------------------------------------------
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '’' }[c]));
@@ -96,7 +93,7 @@ ${ph.length > 1 ? `<div class="sheet-thumbs">${ph.map((x, i) => `<button type="b
 ${p.summary ? `<p class="sheet-summary">${esc(p.summary)}</p>` : ''}
 ${p.sizes?.length ? `<p class="sheet-sizes"><b>${p.category === 'garage' ? 'Comes in' : 'Sizes in stock'}</b> ${p.sizes.map((s) => `<span>${esc(s)}</span>`).join('')}</p>` : ''}
 <p class="sheet-stock" data-status="${esc(p.status || 'in')}">${tick}${label}</p>
-<div class="sheet-actions"><a class="btn btn-amber" href="${r}contact/?about=${encodeURIComponent(p.title)}#message"><span>Ask about this</span></a><a class="btn btn-line" href="tel:${esc(String(phone).replace(/\s/g, ''))}"><span>Ring ${esc(phone)}</span></a></div>
+<div class="sheet-actions"><a class="btn btn-blue" href="${r}contact/?about=${encodeURIComponent(p.title)}#message"><span>Ask about this</span></a><a class="btn btn-line" href="tel:${esc(String(phone).replace(/\s/g, ''))}"><span>Ring ${esc(phone)}</span></a></div>
 <button type="button" class="sheet-share" data-share>Copy a link to this</button></div>`;
 }
 
@@ -123,24 +120,11 @@ export const SLOTS = {
   featured: (c, o) => { const f = c.products.filter((p) => p.featured && p.status !== 'sold'); return (f.length ? f : c.products).slice(0, 10).map((p, i) => productCard(p, { r: o.r, eager: i < 2 })).join(''); },
   grid: (c, o) => c.products.map((p, i) => productCard(p, { r: o.r, eager: i < 4 })).join(''),
   filters: (c) => `<button type="button" data-filter="" aria-pressed="true">Everything</button>${Object.entries(CATEGORIES).filter(([k]) => c.products.some((p) => p.category === k)).map(([k, v]) => `<button type="button" data-filter="${k}" aria-pressed="false">${v}</button>`).join('')}`,
-  toe: (c, o) => {
-    const rows = TOP_TO_TOE.map((k) => ({ k, list: c.products.filter((p) => p.category === k && p.photos?.length && p.status !== 'sold') })).filter((x) => x.list.length);
-    return `<ul class="toe-list">${rows.map(({ k, list }, i) => `<li><button type="button" data-toe="${k}" aria-pressed="${!i}"><span>${CATEGORIES[k].replace(' and jeans', '')}</span></button></li>`).join('')}</ul>
-<div class="toe-stage">${rows.map(({ k, list }, i) => { const p = list.find((x) => !x.featured) || list[0]; return `<a class="toe-panel${i ? '' : ' is-on'}" data-toe-panel="${k}" href="${o.r}gear/?show=${k}" ${i ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="toe-photo">${photoImg(p.photos[0], p.title, { w: 760, sizes: '(min-width: 1024px) 560px, 90vw' })}</span><span class="toe-cap"><b>${esc(p.title)}</b><span class="go">All ${CATEGORIES[k].toLowerCase()} ${arrow()}</span></span></a>`; }).join('')}</div>`;
-  },
-  // look "board" is the strip of four on the home page, "tanks" the cards that fill up on the fuel page
-  fuels: (c, o) => c.fuels.map((f) => {
-    const price = typeof f.price === 'number' ? `<span class="fuel-price">${f.price.toFixed(1)}<small>p a litre</small></span>` : '';
-    const words = `<span class="fuel-name">${esc(f.title)}</span>${f.text ? `<span class="fuel-text">${esc(f.text)}</span>` : ''}${price}`;
-    if (o.look !== 'tanks') return `<li class="fuel"${edit(f, 'price')}>${words}</li>`;
-    const goes = DRIVES.filter((d) => d[2].includes(f._id)).map((d) => d[1]);
-    return `<li class="tank" data-tank="${esc(f._id)}"${edit(f, 'price')}><span class="tank-fill" aria-hidden="true"></span><div class="tank-in">${words}${goes.length ? `<span class="tank-for">${goes.map((g) => `<i>${g}</i>`).join('')}</span>` : ''}</div></li>`;
-  }).join(''),
-  service: (c) => (c.fuel?.service || []).map((t, i) => `<li><span class="step-n">${i + 1}</span><p>${esc(t)}</p></li>`).join(''),
+  fuels: (c) => c.fuels.map((f) => `<li class="fuel"${edit(f, 'price')}><h3 class="fuel-name">${esc(f.title)}</h3>${f.text ? `<p class="fuel-text">${esc(f.text)}</p>` : ''}${typeof f.price === 'number' ? `<p class="fuel-price">${f.price.toFixed(1)}<small>p a litre</small></p>` : ''}</li>`).join(''),
   items: (c, o) => c.items.filter((x) => x.group === o.group).map((x) => `<li class="good">${x.photo?.url ? `<span class="good-photo"${edit(x, 'photo')}><img src="${esc(photoUrl(x.photo, 320))}" width="160" height="160" alt="" loading="lazy" decoding="async"></span>` : `<span class="good-photo">${wedge('card-blank')}</span>`}<span><b>${esc(x.title)}</b>${x.text ? `<span class="good-text">${esc(x.text)}</span>` : ''}${x.price ? `<span class="good-price">${esc(x.price)}</span>` : ''}</span></li>`).join(''),
   // one product's photo and price, picked by its web address
   product: (c, o) => { const p = c.products.find((x) => x.slug === o.slug); return p ? productCard(p, { r: o.r }) : ''; },
-  suppliers: (c) => (c.orders?.suppliers || []).map((s) => `<li><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join(''),
+  suppliers: (c) => (c.orders?.suppliers || []).map((s) => `<li${edit(c.orders, `suppliers[_key=="${s._key}"]`)}><h3>${s.logo ? `<img src="${esc(s.logo)}?w=600&auto=format&fit=max" alt="${esc(s.name)}" width="300" height="60" loading="lazy" decoding="async">` : esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join(''),
   story: (c) => (c.about?.story || []).map((t) => `<p>${esc(t)}</p>`).join(''),
   faqs: (c) => c.faqs.map((q) => `<details class="faq"><summary>${esc(q.question)}${plus}</summary><p>${esc(q.answer)}</p></details>`).join(''),
   reviews: (c, o) => {

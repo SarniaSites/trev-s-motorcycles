@@ -3,11 +3,11 @@
   "_id": "aboutPage",
   "_type": "aboutPage",
   "album": "From the photo album",
-  "intro": "A bike shop, a petrol station and a corner shop under one roof in the Vale.",
+  "intro": "Motorcycle shop, petrol station and corner shop in the Vale.",
   "story": [
-   "Trev's opened in December 1980, so we've been at this for 46 years. As far as we know, we're the oldest bike shop in Guernsey still run by the people who started it.",
-   "You'll usually be served by Trev or Wendy. Helmets and jackets line the walls, the boots are on a stand in the middle, and the covers are stacked up by the oils. There's a lot more in here than you'd guess from the road.",
-   "Bikes are what we know best, but anyone is welcome. Plenty of people just want fuel, the paper or a bag of Farmer Jim's potatoes."
+   "Trev's opened in December 1980. As far as we know, it's the oldest bike shop in Guernsey still run by the people who started it.",
+   "Trev and Wendy run it, and one of them will usually be the person serving you. We sell motorcycle gear, Rubis fuel, coal, logs, newspapers and groceries.",
+   "You don't have to ride a bike to come in. Anyone can fill up or have a look round the shop."
   ]
  },
  "changes": [],
@@ -15,31 +15,31 @@
   {
    "_id": "q-sundays",
    "_type": "faq",
-   "answer": "Yes, we're open seven days a week for fuel and the shop. Check the opening hours on this page, and ring us if you're not sure.",
+   "answer": "Yes, we're open seven days a week for fuel and the shop. The opening hours are on this page.",
    "question": "Are you open on Sundays?"
   },
   {
    "_id": "q-top-toe",
    "_type": "faq",
-   "answer": "No, we can cover you top to toe with helmets, jackets, trousers, gloves and boots. We specialise in larger sizes.",
+   "answer": "No, we also do trousers, gloves and boots, and we specialise in larger sizes.",
    "question": "Is it just helmets and jackets?"
   },
   {
    "_id": "q-helmet",
    "_type": "faq",
-   "answer": "No. You can stay on the bike with your helmet on while we fill it up.",
+   "answer": "No, you can keep it on.",
    "question": "Do I have to take my helmet off for fuel?"
   },
   {
    "_id": "q-pay",
    "_type": "faq",
-   "answer": "Yes, we take all the major credit and debit cards apart from American Express. Cash is fine too.",
+   "answer": "Yes, we take all the major credit and debit cards except American Express. We take cash too.",
    "question": "Can I pay by card?"
   },
   {
    "_id": "q-order",
    "_type": "faq",
-   "answer": "Yes, from Oxford Products, Bike-It and Hoco Parts. We don't keep spare parts in the shop, but we can order them.",
+   "answer": "Yes, from Oxford Products, Bike-It and Hoco Parts.",
    "question": "Can you order something in for me?"
   },
   {
@@ -51,68 +51,63 @@
   {
    "_id": "q-riders",
    "_type": "faq",
-   "answer": "Not at all. Anyone is welcome to fill up or have a look round the shop.",
+   "answer": "No, anyone can fill up or use the shop.",
    "question": "Do you only serve motorcyclists?"
   }
  ],
  "fuel": {
   "_id": "fuelPage",
   "_type": "fuelPage",
-  "cans": "Need some for the mower or the boat? We sell 5 and 10 litre fuel cans in the shop, with a push-to-pour nozzle and a child-proof cap.",
-  "intro": "Rubis fuel with proper old-fashioned service, seven days a week.",
-  "payment": "We take cash, most credit and debit cards, and Rubis loyalty cards. Sorry, we can't take American Express.",
-  "service": [
-   "Pull up at the pumps. You don't need to get out, or take your helmet off.",
-   "Tell us which fuel and how much, and we'll fill it up.",
-   "Pay by cash or card, and hand us your Rubis loyalty card if you have one."
-  ]
+  "cans": "We sell 5 and 10 litre fuel cans in the shop. They have a push to pour nozzle and a child-proof cap.",
+  "intro": "Rubis fuel, served at the pump seven days a week.",
+  "payment": "We take cash, most credit and debit cards, and Rubis loyalty cards. Sorry, we can't take American Express."
  },
  "fuels": [
   {
    "_id": "f-unleaded",
    "_type": "fuel",
    "price": null,
-   "text": "Suitable for vehicles of all ages.",
+   "text": "There's no ethanol in it, so it's suitable for vehicles of any age.",
    "title": "Ethanol free unleaded"
   },
   {
    "_id": "f-diesel",
    "_type": "fuel",
    "price": null,
-   "text": "No FAME (biodiesel) added.",
+   "text": "It has no FAME (biodiesel) in it.",
    "title": "Low sulphur diesel"
   },
   {
    "_id": "f-rd100",
    "_type": "fuel",
    "price": null,
-   "text": "Burns cleaner and hotter, which helps keep a diesel particulate filter clear.",
+   "text": "A cleaner diesel with lower emissions. It burns hotter, which helps keep the particulate filter clean.",
    "title": "RD100 renewable diesel"
   },
   {
    "_id": "f-marine",
    "_type": "fuel",
    "price": null,
-   "text": "Duty free for local boat owners. It also suits plant, diggers and tractors.",
-   "title": "Marine gas oil"
+   "text": "For local boat owners. It can also be used in plant, diggers and tractors.",
+   "title": "Duty free marine gas oil"
   }
  ],
  "gear": {
   "_id": "gearPage",
   "_type": "gearPage",
-  "intro": "Something for every bit of you, plus covers, cleaners and lubes for the bike.",
-  "newRiders": "If you're just starting out, come in for a look even if you're not buying yet. We'll go through what you need, what fits and what it costs.",
-  "sizes": "We specialise in larger sizes. We keep HJC CL-SP helmets in 3XL and 4XL, and if a jacket or trousers in your size isn't on the rail, ask us to order it."
+  "intro": "Helmets, clothing and gloves, plus bike covers, cleaners and lubes.",
+  "newRiders": "If you've just started riding, come in and we'll help you work out what you need.",
+  "sizes": "We specialise in larger sizes, and we keep HJC CL-SP helmets in 3XL and 4XL. If we don't have your size in something, ask us about ordering it."
  },
  "home": {
   "_id": "homePage",
   "_type": "homePage",
-  "about": "Trev's turned 46 on 13 December 2026. As far as we know, that makes us the oldest bike shop in Guernsey still run by the people who started it.",
-  "fuel": "You pull up and we do the filling. If you're on a bike, you can keep your helmet on.",
-  "gear": "Helmets, jackets, gloves, trousers and boots, and we specialise in larger sizes. Try things on, ask what you like and take your time.",
-  "intro": "Pull in and we'll fill it up for you. There's a full bike shop inside too, and we've been here since 1980.",
-  "orders": "If it isn't on the shelf we can order it from Oxford Products, Bike-It or Hoco Parts, and you collect it from the shop.",
-  "shop": "Farmer Jim's veg, Guernsey milk and eggs, coal, logs, the papers and a packet of biscuits. We're open Sundays too."
+  "about": "Trev's opened in December 1980. As far as we know, it's the oldest bike shop in Guernsey still run by the people who started it.",
+  "fuel": "Pull up and we'll fill up for you. If you're on a bike, you don't need to take your helmet off.",
+  "gear": "We stock helmets, jackets, gloves, trousers and boots, and we specialise in larger sizes.",
+  "intro": "Rubis petrol station and motorcycle shop on Route du Passeur. We're open seven days a week, and we'll put the fuel in for you.",
+  "orders": "If we don't have something in stock, we can order it from Oxford Products, Bike-It or Hoco Parts.",
+  "shop": "We sell coal, logs and kindling, plus Guernsey milk and eggs, newspapers and Farmer Jim's local veg."
  },
  "items": [
   {
@@ -128,7 +123,7 @@
     "w": 1931
    },
    "price": null,
-   "text": "Long-burning coal for the colder months.",
+   "text": "Long-burning.",
    "title": "Coal"
   },
   {
@@ -144,7 +139,7 @@
     "w": 1961
    },
    "price": null,
-   "text": "Local and national papers, seven days a week.",
+   "text": "Local and national.",
    "title": "Newspapers and magazines"
   },
   {
@@ -176,7 +171,7 @@
     "w": 1601
    },
    "price": null,
-   "text": "Dry, seasoned logs for open fires and stoves.",
+   "text": "Dry and seasoned, for open fires and stoves.",
    "title": "Logs"
   },
   {
@@ -192,7 +187,7 @@
     "w": 1025
    },
    "price": null,
-   "text": "Fizzy drinks and juices.",
+   "text": null,
    "title": "Soft drinks"
   },
   {
@@ -208,7 +203,7 @@
     "w": 2401
    },
    "price": null,
-   "text": "All the usual bars.",
+   "text": null,
    "title": "Chocolate"
   },
   {
@@ -224,7 +219,7 @@
     "w": 1701
    },
    "price": null,
-   "text": "Fresh local eggs for breakfast or baking.",
+   "text": "Fresh and local.",
    "title": "Guernsey eggs"
   },
   {
@@ -240,7 +235,7 @@
     "w": 3001
    },
    "price": null,
-   "text": "Clean and dry, so it catches quickly.",
+   "text": "Clean and dry.",
    "title": "Kindling"
   },
   {
@@ -256,7 +251,7 @@
     "w": 2049
    },
    "price": null,
-   "text": "For the ride home.",
+   "text": null,
    "title": "Crisps"
   },
   {
@@ -288,7 +283,7 @@
     "w": 2597
    },
    "price": null,
-   "text": "To go with a cuppa.",
+   "text": null,
    "title": "Biscuits"
   },
   {
@@ -304,7 +299,7 @@
     "w": 1801
    },
    "price": null,
-   "text": "You never know your day.",
+   "text": null,
    "title": "Lottery scratch cards"
   },
   {
@@ -320,7 +315,7 @@
     "w": 1600
    },
    "price": null,
-   "text": "For when you've run out.",
+   "text": null,
    "title": "Toilet rolls"
   },
   {
@@ -336,28 +331,31 @@
     "w": 540
    },
    "price": null,
-   "text": "For life's little spills.",
+   "text": null,
    "title": "Kitchen roll"
   }
  ],
  "orders": {
   "_id": "ordersPage",
   "_type": "ordersPage",
-  "intro": "Tell us what you're after. We'll find out if we can get it and what it will cost.",
-  "parts": "We don't keep spare parts in the shop, but we can order them from these suppliers. Give us the make, model and year of your bike and we'll check.",
+  "intro": "Tell us what you need and we'll find out if we can get it and how much it costs.",
+  "parts": "We don't keep spare parts in stock, but we can order them. Give us the make, model and year of your bike and we'll check.",
   "suppliers": [
    {
     "_key": "ox",
+    "logo": "https://cdn.sanity.io/images/1rp1zhdp/production/9cdcb77e747e08a77cbcf0227dba0a9fe0e2bb1b-5000x787.png",
     "name": "Oxford Products",
     "text": "Motorcycle clothing and accessories."
    },
    {
     "_key": "bi",
+    "logo": "https://cdn.sanity.io/images/1rp1zhdp/production/9e88551621f94184d511b26d8636b5acef80554b-999x257.png",
     "name": "Bike-It",
     "text": "Parts, tools and workshop kit."
    },
    {
     "_key": "ho",
+    "logo": "https://cdn.sanity.io/images/1rp1zhdp/production/b574b79fb22a4bdc2bfb58df239de32cf0cea321-735x112.png",
     "name": "Hoco Parts",
     "text": "Components and spares."
    }
@@ -384,7 +382,7 @@
    "sizes": null,
    "slug": "hjc-rpha-12-quartararo-replica",
    "status": "in",
-   "summary": "Fabio Quartararo's race design, with 10% off.",
+   "summary": "The Fabio Quartararo replica, with 10% off.",
    "title": "HJC RPHA 12 Quartararo Replica",
    "wasPrice": 499.99
   },
@@ -408,7 +406,7 @@
    "sizes": null,
    "slug": "alpinestars-ht-3-heated-gloves",
    "status": "in",
-   "summary": "Heated and waterproof. They're £299.99 in the UK, which is £249.99 here without the VAT, and we've taken 15% off that.",
+   "summary": "Heated and waterproof. They're £299.99 in the UK, which is £249.99 without the VAT, and we've taken 15% off that.",
    "title": "Alpinestars HT-3 heated gloves",
    "wasPrice": 249.99
   },
@@ -432,7 +430,7 @@
    "sizes": null,
    "slug": "roller-tool-cabinet",
    "status": "in",
-   "summary": "Sturdy cabinet on wheels with plenty of drawers. Spend the voucher on whatever you like in the shop.",
+   "summary": "Multi-drawer roller cabinet for the garage or workshop. You can spend the voucher on anything in the shop.",
    "title": "Roller tool cabinet",
    "wasPrice": null
   },
@@ -464,48 +462,8 @@
    "sizes": null,
    "slug": "just1-mx-helmet",
    "status": "in",
-   "summary": "Motocross helmet in black and orange. The goggles come with it.",
+   "summary": "Motocross helmet, sold with a pair of Shot MX goggles.",
    "title": "Just1 MX helmet",
-   "wasPrice": null
-  },
-  {
-   "_id": "p-airoh-gp800",
-   "_type": "product",
-   "category": "helmets",
-   "featured": true,
-   "offer": null,
-   "photos": [
-    {
-     "_key": "a",
-     "alt": "Airoh GP 800 helmet in red, white and blue on the shop shelf",
-     "h": 2048,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/512b457ef447afec4ce3efae0fa7eb6d9b60667b-1536x2048.jpg",
-     "w": 1536
-    },
-    {
-     "_key": "b",
-     "alt": "Airoh GP 800 helmet in two shades of blue",
-     "h": 2048,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/efa607e285841318bd16efc48dc81af606fa0211-1536x2048.jpg",
-     "w": 1536
-    },
-    {
-     "_key": "c",
-     "alt": "Airoh GP 800 helmet in black and green",
-     "h": 2048,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/9302d760db457e8788ed77e722d806d6964859b1-1536x2048.jpg",
-     "w": 1536
-    }
-   ],
-   "price": null,
-   "sizes": null,
-   "slug": "airoh-gp-800",
-   "status": "in",
-   "summary": "Three colours on the shelf: red, white and blue, two shades of blue, or black and green.",
-   "title": "Airoh GP 800",
    "wasPrice": null
   },
   {
@@ -528,8 +486,8 @@
    "sizes": null,
    "slug": "roof-boxer",
    "status": "in",
-   "summary": "The iconic one. Very distinctive, with its jet fighter styling.",
-   "title": "Roof Boxer",
+   "summary": "The Roof Boxer has very distinctive jet fighter styling.",
+   "title": "Roof helmets",
    "wasPrice": null
   },
   {
@@ -556,8 +514,8 @@
    ],
    "slug": "armadillo-bike-shelter",
    "status": "in",
-   "summary": "The nearest thing to a Bike Barn, which you can't easily get shipped to Guernsey.",
-   "title": "Armadillo bike shelter",
+   "summary": "The nearest thing to a Bike Barn, which you can't get in Guernsey. In stock in small, medium and large.",
+   "title": "Armadillo bike covers",
    "wasPrice": null
   },
   {
@@ -598,22 +556,14 @@
      "hotspot": null,
      "url": "https://cdn.sanity.io/images/1rp1zhdp/production/fb84462e1ca5c2698779567d5132c3b82686084d-1280x1280.png",
      "w": 1280
-    },
-    {
-     "_key": "b",
-     "alt": "Boxes of Simpson helmets stacked up in the shop",
-     "h": 2048,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/0e1eaa3fd6beccc38053142ce748c7e97e03112e-1536x2048.jpg",
-     "w": 1536
     }
    ],
    "price": null,
    "sizes": null,
    "slug": "simpson-venom-and-speed",
    "status": "in",
-   "summary": "Venom for the top of the range, or Speed if you want to spend a bit less.",
-   "title": "Simpson Venom and Speed",
+   "summary": "The Venom is top of the range and the Speed is the budget alternative.",
+   "title": "Simpson helmets",
    "wasPrice": null
   },
   {
@@ -639,8 +589,8 @@
    ],
    "slug": "hjc-cl-sp-3xl-4xl",
    "status": "in",
-   "summary": "The bigger sizes that are hard to find. In gloss or matt black.",
-   "title": "HJC CL-SP in 3XL and 4XL",
+   "summary": "We keep the HJC CL-SP in 3XL and 4XL, in gloss or matt black.",
+   "title": "HJC helmets",
    "wasPrice": null
   },
   {
@@ -663,7 +613,7 @@
    "sizes": null,
    "slug": "mt-helmets",
    "status": "in",
-   "summary": "Full-face helmets from MT. Come in and try one on.",
+   "summary": null,
    "title": "MT helmets",
    "wasPrice": null
   },
@@ -687,7 +637,7 @@
    "sizes": null,
    "slug": "axor-helmets",
    "status": "in",
-   "summary": "Full-face helmets from Axor. Ask us which designs are in.",
+   "summary": null,
    "title": "Axor helmets",
    "wasPrice": null
   },
@@ -711,8 +661,8 @@
    "sizes": null,
    "slug": "alpinestars-jackets",
    "status": "in",
-   "summary": "One of the big names in motorcycle clothing. We keep their gloves and boots as well.",
-   "title": "Alpinestars jackets",
+   "summary": "One of the premier brands in motorcycle clothing.",
+   "title": "Alpinestars clothing",
    "wasPrice": null
   },
   {
@@ -729,78 +679,14 @@
      "hotspot": null,
      "url": "https://cdn.sanity.io/images/1rp1zhdp/production/0b66c54efd02e637e5d01087c5a343e75122f109-1000x1000.png",
      "w": 1000
-    },
-    {
-     "_key": "b",
-     "alt": "Rail of motorcycle jackets in the shop",
-     "h": 1050,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/49dc9ab68dee80943b0591ffd6acb6916fff8115-960x1050.jpg",
-     "w": 960
     }
    ],
    "price": null,
    "sizes": null,
    "slug": "oxford-jackets",
    "status": "in",
-   "summary": "Good stuff at sensible prices. Ask to see the Heist, an AAA Armorlite textile jacket that's even stronger than leather.",
-   "title": "Oxford jackets",
-   "wasPrice": null
-  },
-  {
-   "_id": "p-riding-jeans",
-   "_type": "product",
-   "category": "trousers",
-   "featured": false,
-   "offer": null,
-   "photos": [
-    {
-     "_key": "a",
-     "alt": "Riding jeans and textile trousers hanging on a rail in the shop",
-     "h": 750,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/2201d4065d636fc09565358ac9e4d96873aee44b-470x750.jpg",
-     "w": 470
-    }
-   ],
-   "price": null,
-   "sizes": null,
-   "slug": "riding-jeans-and-trousers",
-   "status": "in",
-   "summary": "Biker jeans and textile trousers on the rail, including Oxford's, made from the same material as the Heist jacket.",
-   "title": "Riding jeans and trousers",
-   "wasPrice": null
-  },
-  {
-   "_id": "p-boots",
-   "_type": "product",
-   "category": "boots",
-   "featured": false,
-   "offer": null,
-   "photos": [
-    {
-     "_key": "a",
-     "alt": "Black Alpinestars short riding boot",
-     "h": 1000,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/b9ecc265b67f029f491ad118bfffe6937eb6b230-1000x1000.jpg",
-     "w": 1000
-    },
-    {
-     "_key": "b",
-     "alt": "Stand of motorcycle boots in the shop",
-     "h": 1040,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/fab2d2c8d846442d1948b6404e851d8658f710ec-700x1040.jpg",
-     "w": 700
-    }
-   ],
-   "price": null,
-   "sizes": null,
-   "slug": "motorcycle-boots",
-   "status": "in",
-   "summary": "Tall boots, short boots and riding trainers, from Alpinestars and others.",
-   "title": "Motorcycle boots",
+   "summary": "Good stuff at sensible prices. The Heist is an AAA Armorlite textile jacket that's even stronger than leather, and Oxford use the same material in their biker jeans.",
+   "title": "Oxford clothing",
    "wasPrice": null
   },
   {
@@ -810,22 +696,6 @@
    "featured": false,
    "offer": null,
    "photos": [
-    {
-     "_key": "a",
-     "alt": "Row of Tru-Tension cleaners on an orange shelf",
-     "h": 1536,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/0b3cf7e682f30b8f1ce1fff0eabb835488ee19cd-2048x1536.jpg",
-     "w": 2048
-    },
-    {
-     "_key": "b",
-     "alt": "Can of Tru-Tension motorcycle chain lube",
-     "h": 800,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/4b9f4ab02a837bc083ba534a52fa549ca40a5b98-800x800.png",
-     "w": 800
-    },
     {
      "_key": "c",
      "alt": "Can of Tru-Tension motorcycle brake cleaner",
@@ -839,12 +709,12 @@
    "sizes": null,
    "slug": "tru-tension-cleaners-and-lubes",
    "status": "in",
-   "summary": "Bike cleaner, chain lube, chain wax, brake cleaner, carb cleaner and tyre sealant, all on their own stand.",
-   "title": "Tru-Tension cleaners and lubes",
+   "summary": null,
+   "title": "Tru-Tension cleaner",
    "wasPrice": null
   },
   {
-   "_id": "p-syntol",
+   "_id": "p-lubes",
    "_type": "product",
    "category": "cleaning",
    "featured": false,
@@ -852,27 +722,19 @@
    "photos": [
     {
      "_key": "a",
-     "alt": "Stand of Syntol oils in the shop",
-     "h": 2048,
+     "alt": "Can of Tru-Tension motorcycle chain lube",
+     "h": 800,
      "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/94ae93df172a47445a11567a227d7b0679d7b2ef-1536x2048.jpg",
-     "w": 1536
-    },
-    {
-     "_key": "b",
-     "alt": "Spray bottle of Syntol Glisten",
-     "h": 1300,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/1017b6c233f64cf79d8bd128c6a1fd7fae313c43-1300x1300.png",
-     "w": 1300
+     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/4b9f4ab02a837bc083ba534a52fa549ca40a5b98-800x800.png",
+     "w": 800
     }
    ],
    "price": null,
    "sizes": null,
-   "slug": "syntol-oils-and-cleaners",
+   "slug": "motorcycle-lubes",
    "status": "in",
-   "summary": "A new brand, made in the UK, with oils to API SN specification. Street for the road, Corsa for the track and Nero for racing.",
-   "title": "Syntol oils and cleaners",
+   "summary": null,
+   "title": "Motorcycle lubes",
    "wasPrice": null
   },
   {
@@ -895,8 +757,32 @@
    "sizes": null,
    "slug": "muc-off-bike-cleaner",
    "status": "in",
-   "summary": "The pink one everybody knows.",
-   "title": "Muc-Off bike cleaner",
+   "summary": null,
+   "title": "Muc-Off cleaner",
+   "wasPrice": null
+  },
+  {
+   "_id": "p-syntol",
+   "_type": "product",
+   "category": "cleaning",
+   "featured": false,
+   "offer": null,
+   "photos": [
+    {
+     "_key": "b",
+     "alt": "Spray bottle of Syntol Glisten",
+     "h": 1300,
+     "hotspot": null,
+     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/1017b6c233f64cf79d8bd128c6a1fd7fae313c43-1300x1300.png",
+     "w": 1300
+    }
+   ],
+   "price": null,
+   "sizes": null,
+   "slug": "syntol-oils-and-cleaners",
+   "status": "in",
+   "summary": "Made in the UK to API SN specification. Street is for the road, Corsa for the track and Nero for racing.",
+   "title": "Syntol lubes and cleaners",
    "wasPrice": null
   },
   {
@@ -919,32 +805,8 @@
    "sizes": null,
    "slug": "oxford-mint-bike-wash",
    "status": "in",
-   "summary": "Oxford's own cleaner, and a strong competitor to Muc-Off these days.",
-   "title": "Oxford Mint bike wash",
-   "wasPrice": null
-  },
-  {
-   "_id": "p-muc-off-washer",
-   "_type": "product",
-   "category": "cleaning",
-   "featured": false,
-   "offer": null,
-   "photos": [
-    {
-     "_key": "a",
-     "alt": "Pink and black Muc-Off pressure washer with its gun, lances and a bottle of cleaner",
-     "h": 2048,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/e7e1c16302b0f214d5b6bc7158001fcf76528ca4-1762x2048.jpg",
-     "w": 1762
-    }
-   ],
-   "price": null,
-   "sizes": null,
-   "slug": "muc-off-pressure-washer",
-   "status": "in",
-   "summary": "Pressure washer for bikes, with the gun and a choice of lances.",
-   "title": "Muc-Off pressure washer",
+   "summary": null,
+   "title": "Oxford Mint cleaner",
    "wasPrice": null
   },
   {
@@ -967,7 +829,7 @@
    "sizes": null,
    "slug": "oxford-rainex-cover",
    "status": "in",
-   "summary": "The mid-range cover from Oxford, also made in a top box version.",
+   "summary": "Oxford's mid range cover. There's a top box version too.",
    "title": "Oxford Rainex cover",
    "wasPrice": null
   },
@@ -991,7 +853,7 @@
    "sizes": null,
    "slug": "oxford-aquatex-cover",
    "status": "in",
-   "summary": "The budget cover, also available for bikes with a top box.",
+   "summary": "Oxford's budget cover, also available for bikes with a top box.",
    "title": "Oxford Aquatex cover",
    "wasPrice": null
   },
@@ -1018,32 +880,8 @@
    ],
    "slug": "fuel-cans",
    "status": "in",
-   "summary": "Push to pour, with a child-proof cap and a spout that stores inside the can. UN approved, in anti-static plastic.",
+   "summary": "UN approved cans in anti-static plastic, with a push to pour nozzle, a child-proof cap and a spout that stores inside.",
    "title": "Fuel cans, 5 and 10 litre",
-   "wasPrice": null
-  },
-  {
-   "_id": "p-trooper-mat",
-   "_type": "product",
-   "category": "garage",
-   "featured": false,
-   "offer": null,
-   "photos": [
-    {
-     "_key": "a",
-     "alt": "Black Trooper garage mat laid out on the shop floor",
-     "h": 2048,
-     "hotspot": null,
-     "url": "https://cdn.sanity.io/images/1rp1zhdp/production/7d2137b6e78c1ffafa343c7116a534e19bafa3df-1536x2048.jpg",
-     "w": 1536
-    }
-   ],
-   "price": null,
-   "sizes": null,
-   "slug": "trooper-garage-mat",
-   "status": "in",
-   "summary": "Long black mat with the Trooper beer artwork, for the garage floor.",
-   "title": "Trooper garage mat",
    "wasPrice": null
   }
  ],
@@ -1128,17 +966,17 @@
     "openAgain": null
    }
   ],
-  "hoursNote": "Our hours change now and then. If you're making a special trip, ring first.",
+  "hoursNote": "If you're not sure we're open, ring us first.",
   "notice": null,
   "noticeUntil": null,
-  "parking": "Parking is easy. Use the space in front of the house, and please keep clear of the coal bins and the pumps.",
+  "parking": "You can park in front of the house. Please keep clear of the coal bins and the pumps.",
   "phone": "01481 246463"
  },
  "shop": {
   "_id": "shopPage",
   "_type": "shopPage",
-  "fire": "Logs and coal are self service on weekdays. On Saturdays there's someone here to help from 9am to 3pm.",
-  "intro": "You don't need a bike to come in. We're open seven days a week for the everyday bits too.",
-  "veg": "Farmer Jim grows his fruit and veg here in Guernsey without chemicals, then drops it off with us. Look for the stand by the door. Depending on the month there might be potatoes, melons, tomatoes, beans, kale or baby sweetcorn."
+  "fire": "Coal and logs are self service on weekdays. On Saturdays there's someone here to help from 9am to 3pm.",
+  "intro": "Coal, logs, local veg, milk, eggs and newspapers, seven days a week.",
+  "veg": "Farmer Jim grows his fruit and veg in Guernsey without chemicals, and we sell it from the stand by the door. What's there depends on the season, but it includes potatoes, melons, tomatoes, beans, kale and baby sweetcorn."
  }
 }

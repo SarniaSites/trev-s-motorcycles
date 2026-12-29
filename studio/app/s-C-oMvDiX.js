@@ -1,0 +1,1 @@
+import{iS as e,xC as n}from"./s-CJZT0tnY.js";import{t}from"./s-CeqwsiRr.js";var r=n(),i=e();function a(e){let n=r.c(2),a;return n[0]===e?a=n[1]:(a=i.jsx(t,{...e,isDateTime:!1}),n[0]=e,n[1]=a),a}export{a as default};

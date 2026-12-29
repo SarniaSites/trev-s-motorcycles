@@ -9,7 +9,7 @@ function filter() {
   let n = 0;
   $$('[data-item]', grid).forEach((card) => { const on = !show || card.dataset.cat === show; card.hidden = !on; n += on; });
   $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === show)));
-  const p = $('[data-count]'); if (p) p.textContent = `${n} ${n === 1 ? 'item' : 'items'}${show ? ` under ${CATEGORIES[show].toLowerCase()}. There’s more in the shop, so ask if you can’t see it.` : '. If there’s no price on something, ask in the shop or give us a ring.'}`;
+  const p = $('[data-count]'); if (p) p.textContent = `${n} ${n === 1 ? 'item' : 'items'}${show ? ` in ${CATEGORIES[show].toLowerCase()}. Ring us if you can’t see what you’re after.` : '. Ring us or ask in the shop for prices that aren’t shown.'}`;
 }
 function open(slug, push) {
   const p = c?.products.find((x) => x.slug === slug); if (!p || !sheet) return;

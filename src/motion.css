@@ -6,21 +6,11 @@
 /* 1. PAGE TRANSITIONS. Real pages that feel joined up. Chrome, Edge and Safari animate; others just load the page.
    <html data-pt="fade | rise | wipe">. The header stays still because it has its own name. */
 @view-transition { navigation: auto; }
-.site-header { view-transition-name: site-header; }
-::view-transition-group(site-header) { z-index: 10; }
 ::view-transition { background: var(--ink); }
-::view-transition-old(root) { animation: pt-out .22s ease both; }
-::view-transition-new(root) { animation: pt-in .6s var(--ease) .05s both; }
+::view-transition-old(root) { animation: pt-out .24s ease both; }
+::view-transition-new(root) { animation: pt-in .3s ease both; }
 @keyframes pt-out { to { opacity: 0; } }
-@keyframes pt-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
-
-/* 2. THE PHOTO THAT TRAVELS. The tile's photo on the home page grows into the hero of the page it links to.
-   Give both the same name: style="view-transition-name: pic-servicing" on the tile img and on that page's hero img.
-   A name may appear only once per page. */
-::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--ease); }
-::view-transition-image-pair(*) { isolation: auto; }
-.pic { view-transition-class: pic; }
-::view-transition-old(*.pic), ::view-transition-new(*.pic) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
+@keyframes pt-in { from { opacity: 0; } }
 
 /* 3. REVEALS. .js is set on <html> before first paint, so with no JS everything is simply visible. */
 /* headline, line by line from behind a mask: <h1 data-lines><span class="ln"><span>Used cars.</span></span>... */
@@ -43,10 +33,6 @@
 [data-draw] path, [data-draw] line, [data-draw] polyline, [data-draw] circle, [data-draw] rect { stroke-dasharray: 1; }
 .js [data-draw] :is(path, line, polyline, circle, rect) { stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--ease); transition-delay: calc(var(--i, 0) * .12s); }
 .js [data-draw].in :is(path, line, polyline, circle, rect) { stroke-dashoffset: 0; }
-/* the hero photo settles into place on load */
-.settle { animation: settle 1.8s var(--ease) both; }
-@keyframes settle { from { transform: scale(1.07); } }
-
 /* 5. RAILS. Swipe on a phone, drag or arrows on a computer: <div class="rail" data-rail="jobs"> */
 .rail { display: grid; grid-auto-flow: column; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-inline: var(--gutter); scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }

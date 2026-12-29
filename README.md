@@ -27,7 +27,9 @@ Plain HTML pages, made by one script from content in Sanity. Each visit also fet
     FORM_EMAIL=name@example.com npm run build  # switch the forms on
 
 ## Brand
-Black, white and a warm grey, with one accent: amber `#FFC629`, the yellow lettering on his sign warmed up a little. Amber means "press this" or "filling up". Buttons fill from the bottom, lines on the fuel board fill across, and on the fuel page the right fuel fills up when you tap what you drive. The small slanted mark is the apostrophe from the TREV'S sign.
+Black, white and a warm grey, with one accent: the blue of the TREV'S sign on the building, a little brighter so it works on screens (`#1F50CC`, and `#8FB0FF` for small marks on dark photos). Buttons fill from the bottom on hover. The small slanted mark is the apostrophe from the sign.
+
+Every page has the same entrance: the hero photo fades up out of black once it has loaded, then the headline, text and buttons follow.
 
 Type is Hubot Sans, self-hosted. The numbers and capital I come from its sister font Mona Sans, because Hubot's zero has a slash through it.
 
@@ -45,5 +47,7 @@ Stock, from Unsplash (free licence), all in `images/stock/`. Swap these if Trev 
 | `stove` | Coal page hero, home band |
 | `ducati` | Special orders hero, home tile |
 | `garage` | Bike gear page band |
+
+Logos in `images/logos/` came from Trev's current website. The supplier logos are in Sanity, so he can change them.
 
 Everything in `images/shop/` is Trev's own, from his Facebook page or his current website.

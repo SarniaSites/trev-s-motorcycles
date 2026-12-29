@@ -1,6 +1,6 @@
 // What Trev can edit. Labels are written for him, not for developers.
 import { defineType, defineField, defineArrayMember } from 'sanity';
-const CATS = [['Helmets', 'helmets'], ['Jackets', 'jackets'], ['Gloves', 'gloves'], ['Trousers and jeans', 'trousers'], ['Boots', 'boots'], ['Cleaning and lubes', 'cleaning'], ['Bike covers', 'covers'], ['Garage and tools', 'garage']].map(([title, value]) => ({ title, value }));
+const CATS = [['Helmets', 'helmets'], ['Clothing', 'jackets'], ['Gloves', 'gloves'], ['Trousers and jeans', 'trousers'], ['Boots', 'boots'], ['Cleaning and lubes', 'cleaning'], ['Bike covers', 'covers'], ['Garage and tools', 'garage']].map(([title, value]) => ({ title, value }));
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d) => ({ title: d, value: d }));
 const text = (name, title, rows = 4, description) => defineField({ name, title, type: 'text', rows, description });
 const time = (name, title, description) => defineField({ name, title, type: 'string', description, validation: (r) => r.regex(/^([01]?\d|2[0-3]):[0-5]\d$/, { name: 'a time like 08:00' }) });
@@ -15,7 +15,7 @@ export const schemaTypes = [
       defineField({ name: 'category', title: 'Where it goes', type: 'string', group: 'main', options: { list: CATS }, validation: (r) => r.required() }),
       defineField({ name: 'photos', title: 'Photos', type: 'array', group: 'main', description: 'The first photo is the main one. Drag to reorder.', options: { layout: 'grid' }, of: [defineArrayMember({ type: 'image', options: { hotspot: true }, fields: [defineField({ name: 'alt', title: 'What is in the photo', type: 'string', description: 'For blind visitors and Google. For example: Red HJC helmet' })] })] }),
       defineField({ name: 'price', title: 'Price (£)', type: 'number', group: 'main', description: 'Leave empty to show "Ask in the shop".', validation: (r) => r.min(0) }),
-      defineField({ name: 'wasPrice', title: 'Was price (£)', type: 'number', group: 'main', description: 'Only if it is on offer. The yellow Offer label appears by itself.', validation: (r) => r.min(0) }),
+      defineField({ name: 'wasPrice', title: 'Was price (£)', type: 'number', group: 'main', description: 'Only if it is on offer. The blue Offer label appears by itself.', validation: (r) => r.min(0) }),
       defineField({ name: 'offer', title: 'Anything free with it', type: 'string', group: 'main', description: 'For example: Free dark smoke visor' }),
       defineField({ name: 'summary', title: 'Description', type: 'text', rows: 4, group: 'main' }),
       defineField({ name: 'status', title: 'Stock', type: 'string', group: 'main', initialValue: 'in', options: { layout: 'radio', list: [{ title: 'In stock', value: 'in' }, { title: 'We can order it', value: 'order' }, { title: 'Sold out', value: 'sold' }] } }),
@@ -50,17 +50,17 @@ export const schemaTypes = [
     time('open', 'Open from', 'For example 08:00'), time('close', 'Until'), time('openAgain', 'Open again from', 'Only if you close for lunch'), time('closeAgain', 'Until')],
     preview: { select: { title: 'label', a: 'open', b: 'close', c: 'openAgain', d: 'closeAgain' }, prepare: (x) => ({ title: x.title, subtitle: x.a ? [`${x.a} to ${x.b}`, x.c && `${x.c} to ${x.d}`].filter(Boolean).join(', ') : 'Closed' }) } }),
   defineType({ name: 'siteSettings', title: 'Hours, notice and contact', type: 'document', fields: [
-    defineField({ name: 'notice', title: 'Notice across the top of the site', type: 'string', description: 'One short line in a yellow bar on every page. Leave empty for no notice.' }),
+    defineField({ name: 'notice', title: 'Notice across the top of the site', type: 'string', description: 'One short line in a blue bar on every page. Leave empty for no notice.' }),
     defineField({ name: 'noticeUntil', title: 'Take the notice down after', type: 'date', description: 'It disappears by itself the next day.', options: { dateFormat: 'dddd D MMMM YYYY' } }),
     defineField({ name: 'hours', title: 'Normal opening hours', type: 'array', of: [defineArrayMember({ type: 'openingTimes' })] }), text('hoursNote', 'Line under the hours', 2),
     defineField({ name: 'phone', title: 'Phone', type: 'string' }), defineField({ name: 'email', title: 'Email', type: 'string' }), text('directions', 'How to find us'), text('parking', 'Parking', 3)], preview: { prepare: () => ({ title: 'Hours, notice and contact' }) } }),
   ...[
     ['homePage', 'Home page', [text('intro', 'Line under the headline', 3), text('gear', 'Top to toe section'), text('fuel', 'Fuel section'), text('shop', 'Coal, food and papers section'), text('orders', 'Special orders section'), text('about', 'About section')]],
     ['gearPage', 'Bike gear page', [text('intro', 'Line under the heading', 3), text('sizes', 'Bigger sizes'), text('newRiders', 'New riders')]],
-    ['fuelPage', 'Fuel page', [text('intro', 'Line under the heading', 3), defineField({ name: 'service', title: 'How it works', type: 'array', of: [defineArrayMember({ type: 'text', rows: 2 })] }), text('payment', 'Ways to pay'), text('cans', 'Fuel cans')]],
+    ['fuelPage', 'Fuel page', [text('intro', 'Line under the heading', 3), text('payment', 'Ways to pay'), text('cans', 'Fuel cans')]],
     ['shopPage', 'Coal and groceries page', [text('intro', 'Line under the heading', 3), text('veg', 'Farmer Jim section'), text('fire', 'Coal and logs section')]],
     ['ordersPage', 'Special orders page', [text('intro', 'Line under the heading', 3), defineField({ name: 'suppliers', title: 'Who we order from', type: 'array', of: [defineArrayMember({ type: 'supplier' })] }), text('parts', 'Note about spare parts', 3)]],
     ['aboutPage', 'About page', [text('intro', 'Line under the heading', 3), defineField({ name: 'story', title: 'The story', type: 'array', description: 'One box per paragraph.', of: [defineArrayMember({ type: 'text', rows: 4 })] }), defineField({ name: 'album', title: 'Caption for the old photo', type: 'string' })]],
   ].map(([name, title, fields]) => defineType({ name, title, type: 'document', fields, preview: { prepare: () => ({ title }) } })),
-  defineType({ name: 'supplier', title: 'Supplier', type: 'object', fields: [defineField({ name: 'name', title: 'Name', type: 'string' }), text('text', 'What we can order from them', 3)] }),
+  defineType({ name: 'supplier', title: 'Supplier', type: 'object', fields: [defineField({ name: 'name', title: 'Name', type: 'string' }), defineField({ name: 'logo', title: 'Logo', type: 'image', description: 'A PNG with a clear background looks best.' }), text('text', 'What we can order from them', 3)] }),
 ];

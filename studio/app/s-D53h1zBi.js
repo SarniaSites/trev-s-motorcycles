@@ -1,1 +1,0 @@
-import{lS as e,np as t}from"./s-B-pXDZF_.js";function n(){let{renderingContext:n,getRenderingContext:r}=t();return e(n,r)}export{n as t};

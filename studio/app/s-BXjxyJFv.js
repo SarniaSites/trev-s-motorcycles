@@ -1,0 +1,1 @@
+import{r}from"./s-BLXQ4ufn.js";import{CC as t,gy as n}from"./s-CJZT0tnY.js";var e=r(t(),1);function i(){let r=e.use(n);if(!r)throw Error(`PaneLayout: missing context value`);return r}export{i as t};

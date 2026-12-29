@@ -1,7 +1,6 @@
 // Site interactions. Small on purpose: nothing runs on every scroll frame except the header check.
 import './cms.js';
 import './gear.js';
-import { DRIVES } from '../content.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -42,35 +41,6 @@ $$('[data-rail]').forEach((rail) => {
   addEventListener('pointermove', (e) => { if (down && (rail.classList.contains('is-dragging') || Math.abs(e.clientX - x0) > 6)) { rail.classList.add('is-dragging'); rail.scrollLeft = l0 - (e.clientX - x0); } });
   addEventListener('pointerup', () => { if (!down) return; down = false; if (!rail.classList.contains('is-dragging')) return; rail.classList.remove('is-dragging'); const block = (ev) => { ev.preventDefault(); ev.stopPropagation(); }; rail.addEventListener('click', block, { capture: true, once: true }); setTimeout(() => rail.removeEventListener('click', block, { capture: true }), 60); });
   rail.addEventListener('dragstart', (e) => e.preventDefault());
-});
-
-/* top to toe: pick a word, the picture changes */
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-toe]'); if (!b) return;
-  const root = b.closest('.toe-grid');
-  $$('[data-toe]', root).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  $$('[data-toe-panel]', root).forEach((p) => {
-    const on = p.dataset.toePanel === b.dataset.toe, was = p.classList.contains('is-on');
-    p.classList.toggle('was-on', was && !on); if (was && on) return;
-    if (on) { p.classList.remove('was-on'); void p.offsetWidth; }
-    p.classList.toggle('is-on', on); p.toggleAttribute('aria-hidden', !on); if (!on) p.setAttribute('aria-hidden', 'true'); p.tabIndex = on ? 0 : -1;
-  });
-});
-if (matchMedia('(hover: hover)').matches) document.addEventListener('pointerover', (e) => { const b = e.target.closest?.('[data-toe][aria-pressed=false]'); if (b) { clearTimeout(b._t); b._t = setTimeout(() => b.matches(':hover') && b.click(), 90); } });
-
-/* fuel page: tap what you drive and the right fuel fills up */
-$$('[data-picker]').forEach((root) => {
-  let drive = null; const say = $('[data-say]', root);
-  const show = () => {
-    if (!drive) return; const names = [];
-    $$('[data-tank]', root).forEach((t) => { const on = drive[2].includes(t.dataset.tank); t.classList.toggle('is-full', on); t.classList.toggle('is-dim', !on); if (on) names.push($('.fuel-name', t).textContent); });
-    $$('[data-drive]', root).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.drive === drive[0])));
-    say.textContent = names.length > 1 ? `${drive[1]}: ${names.join(' or ')}. Ask us at the pump if you’re not sure which.` : names.length ? `${drive[1]}: ${names[0]}. Tell us how much and we’ll fill it up.` : 'Ask us at the pump and we’ll sort it.';
-  };
-  const pick = (k) => { drive = DRIVES.find((d) => d[0] === k); show(); };
-  root.addEventListener('click', (e) => { const b = e.target.closest('[data-drive]'); if (b) pick(b.dataset.drive); });
-  addEventListener('content', () => requestAnimationFrame(show));
-  new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { o.disconnect(); setTimeout(() => drive || pick('bike'), 350); } }, { threshold: .35 }).observe($('.tanks', root));
 });
 
 /* map loads when it is nearly on screen */

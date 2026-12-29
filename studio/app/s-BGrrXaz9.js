@@ -1,0 +1,1 @@
+import{r}from"./s-BLXQ4ufn.js";import{CC as t,rS as n,xC as e}from"./s-CJZT0tnY.js";var i=e(),a=r(t(),1),o=a.memo(r=>{let t=i.c(4),{comlink:e}=r,o=n(),s,c;return t[0]!==e||t[1]!==o?(s=()=>e.on(`visual-editing/telemetry-log`,r=>{let{event:t,data:n}=r;n?o.log(t,n):o.log(t)}),c=[e,o],t[0]=e,t[1]=o,t[2]=s,t[3]=c):(s=t[2],c=t[3]),a.useEffect(s,c),null});export{o as default};
