@@ -178,7 +178,7 @@ Tony Fearn  recommends Tr
 
 ## Posts
 
-The full posts were left out of this copy on purpose. Most were about Trev's and Wendy's health and appointments, which don't belong in a public repo. What the website uses from them: the opening hours (Dec 2026), the 46th anniversary on 13 December 2026, Farmer Jim's veg, and self service for logs and coal on weekdays.
+The full posts were left out of this copy. What the website uses from them: the opening hours (Dec 2026), the 46th anniversary on 13 December 2026, Farmer Jim's veg, and self service for logs and coal on weekdays.
 
 ## Image library
 
